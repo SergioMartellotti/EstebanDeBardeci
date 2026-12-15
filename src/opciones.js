@@ -2,26 +2,29 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { aplicarFavicon } from './piano/favicon';
 
 // La botonera de opciones: el cliente prueba portadas, colores, letras y vistas, y la elección queda
-// guardada en su navegador. Cuando decida, copiar la elección acá en `inicial` y poner MOSTRAR_OPCIONES = false.
+// guardada en su navegador. Cuando decide, la elección se copia acá en `inicial` y MOSTRAR_OPCIONES = false:
+// se oculta el botón «Opciones» y todos ven el diseño elegido (se ignora lo que cada uno haya guardado).
+// Para que vuelva a jugar con las opciones, poner MOSTRAR_OPCIONES = true.
 // Cada grupo se aplica como un atributo en <html> (data-paleta, data-titulos, data-agenda…) y el CSS hace el resto.
-export const MOSTRAR_OPCIONES = true;
+export const MOSTRAR_OPCIONES = false;
 
+// La elección de Esteban (diciembre de 2026).
 export const inicial = {
-  portada: 'cartel',
-  paleta: 'lapacho',
-  titulos: 'cartel',
-  texto: 'hanken',
-  agenda: 'calendario',
+  portada: 'retrato',
+  paleta: 'esteros',
+  titulos: 'playfair',
+  texto: 'jost',
+  agenda: 'lista',
   videos: 'dos',
   fotos: 'color',
   menu: 'centrado',
-  // Laboratorio de piano: todo apagado hasta que se elija.
-  favicon: 'iniciales',
+  // Laboratorio de piano: de acá eligió el ícono de teclas y el menú con notas.
+  favicon: 'teclas',
   cabecera: 'lisa',
   octava: 'sin',
   tarjetas: 'lisas',
   pie: 'sin',
-  notas: 'sin',
+  notas: 'escala',
 };
 
 // tipo: 'colores' muestra dos círculos por opción; 'letras' muestra «Aa» en esa letra; el resto, botones.

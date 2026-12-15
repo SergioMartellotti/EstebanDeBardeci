@@ -21,6 +21,21 @@ Para que no se parezca a Sonora ni a Amalia Del Giudice:
 - menú centrado;
 - portada de afiche, sin texto y foto a mitades.
 
+## Diseño elegido (diciembre de 2026)
+
+Esteban eligió con la botonera:
+
+- **Portada:** Retrato (foto entera con el nombre encima).
+- **Colores:** Esteros, verde monte `#173328` y verde agua `#a9d6bb`.
+- **Letras:** Playfair Display en los títulos y Jost en el texto.
+- **Agenda:** Lista.
+- **Videos:** de a dos.
+- **Fotos:** color.
+- **Menú:** centrado, liso, sin tecladito.
+- **Del laboratorio de piano:** el ícono de la pestaña con teclas y el menú con notas (cada sección suena como una nota de la escala). Las tarjetas del inicio van lisas y el pie, sin teclado.
+
+Quedó fijo en `src/opciones.js` (`inicial`) con `MOSTRAR_OPCIONES = false`: no se ve el botón «Opciones» y se ignora lo que cada uno haya guardado al probar. El ícono de `public/favicon.svg` y el `theme-color` de `index.html` ya son los de Esteros con teclas, para que se vean bien antes de que cargue la página. La página `#/laboratorio` sigue existiendo, pero nada la enlaza.
+
 ## Páginas (rutas con `#/`)
 
 1. **Inicio:** de arriba abajo:
@@ -109,11 +124,11 @@ Los grupos que se notan en una página puntual tienen un enlace «Ver» que llev
 - **Fotos:** color (inicial) o blanco y negro, como en las webs de Uchida y Pires.
 - **Menú:** centrado (inicial) o a los lados: el nombre a la izquierda y las secciones a la derecha. Lo de «a los lados» se aplica solo desde 1200 px de ancho, porque más angosto no entra en una línea.
 
-Cuando Esteban elija, se fijan los valores en `src/opciones.js` (`inicial`) y se pone `MOSTRAR_OPCIONES = false`. También conviene borrar de `src/main.jsx` y de `package.json` las letras que no queden: el navegador solo descarga la que se usa, pero el proyecto queda más liviano.
+Esteban ya eligió (ver «Diseño elegido»). Para que vuelva a probar, poner `MOSTRAR_OPCIONES = true` en `src/opciones.js`. Si la botonera no vuelve, se pueden borrar de `src/main.jsx` y de `package.json` las letras que no quedaron: el navegador solo descarga las que se usan, pero el proyecto queda más liviano.
 
 ## Laboratorio de piano (experimental)
 
-Pedido del usuario el 2026-12-15: probar ideas de piano y después elegir qué queda. El proyecto no está en git, así que en lugar de una rama todo va detrás de la botonera, **apagado de entrada**, y vive en una carpeta aparte para que sea fácil borrarlo:
+Pedido del usuario el 2026-12-15: probar ideas de piano y después elegir qué queda. El proyecto todavía no estaba en git, así que en lugar de una rama todo fue detrás de la botonera, **apagado de entrada**, y vive en una carpeta aparte para que sea fácil borrarlo:
 
 - `src/piano/`: `Teclado.jsx`, `FranjaTeclado.jsx`, `VideosTeclado.jsx`, `TecladoPie.jsx`, `sonido.js`, `favicon.js` y `piano.css`;
 - `src/paginas/Laboratorio.jsx`: la página `#/laboratorio`, fuera del menú, con todas las ideas juntas y sus botones para prenderlas.
@@ -134,9 +149,9 @@ Para quedarse con una idea y borrar las demás: sacar sus grupos de `src/opcione
 
 ## Tipos
 
-- **Instrument Serif:** títulos.
-- **Cormorant Garamond:** la alternativa de títulos.
-- **Hanken Grotesk:** el texto, las etiquetas y el menú.
+- **Playfair Display:** títulos (la elección de Esteban).
+- **Jost:** el texto, las etiquetas y el menú (la elección de Esteban).
+- **Instrument Serif, Cormorant Garamond, Bodoni Moda, Inter Tight, Hanken Grotesk y Source Serif:** las otras opciones de la botonera. Siguen instaladas, pero ya no se descargan.
 
 Todas van por fontsource, sin depender de Google Fonts.
 
@@ -170,7 +185,7 @@ Las fotos del estreno son de Machado Zikala. El crédito está en la galería y 
 - **Próximos conciertos de 2027.** En la agenda quedan solo los de 2026: el cliente pidió sacar el concierto de egreso de 2023 y el de Goya de julio de 2026.
 - **Portadas propias para los videos**, en lugar de las miniaturas de YouTube.
 - **Su opinión:** si confirma que dirige o solo toca en cada proyecto nombrado, y qué secciones quiere sumar (dijo que iba a nombrar más).
-- **Dominio y publicación.** El build ya está preparado para GitHub Pages en `/EstebanDeBardeci/`.
+- **Dominio.** Por ahora está publicado en GitHub Pages, en `sergiomartellotti.github.io/EstebanDeBardeci/`. Con dominio propio, cambiar `base` a `'/'` en `vite.config.js`.
 
 ## Cómo verlo
 
@@ -179,4 +194,4 @@ npm install
 npm run dev
 ```
 
-Para publicar: `npm run build` y subir `dist/`.
+Para publicar: push a `main`. GitHub Actions (`.github/workflows/publicar.yml`) compila y publica en GitHub Pages; en Settings → Pages, la fuente tiene que ser «GitHub Actions».
