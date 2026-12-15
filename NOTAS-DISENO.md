@@ -21,9 +21,9 @@ Para que no se parezca a Sonora ni a Amalia Del Giudice:
 - menú centrado;
 - portada de afiche, sin texto y foto a mitades.
 
-## Diseño elegido (diciembre de 2026)
+## Diseño de entrada (diciembre de 2026)
 
-Esteban eligió con la botonera:
+Es lo que ve cualquiera al entrar. Desde ahí se puede probar todo con la botonera:
 
 - **Portada:** Retrato (foto entera con el nombre encima).
 - **Colores:** Esteros, verde monte `#173328` y verde agua `#a9d6bb`.
@@ -34,7 +34,7 @@ Esteban eligió con la botonera:
 - **Menú:** centrado, liso, sin tecladito.
 - **Del laboratorio de piano:** el ícono de la pestaña con teclas y el menú con notas (cada sección suena como una nota de la escala). Las tarjetas del inicio van lisas y el pie, sin teclado.
 
-Quedó fijo en `src/opciones.js` (`inicial`) con `MOSTRAR_OPCIONES = false`: no se ve el botón «Opciones» y se ignora lo que cada uno haya guardado al probar. El ícono de `public/favicon.svg` y el `theme-color` de `index.html` ya son los de Esteros con teclas, para que se vean bien antes de que cargue la página. La página `#/laboratorio` sigue existiendo, pero nada la enlaza.
+Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inicial» vuelve a esta elección. Al cambiar el diseño de entrada se cambió también la clave donde cada navegador guarda lo que probó (`edb-opciones-2`): así lo que alguien había elegido antes se descarta y entra con el diseño nuevo. El ícono de `public/favicon.svg` y el `theme-color` de `index.html` son los de Esteros con teclas, para que se vean bien antes de que cargue la página.
 
 ## Páginas (rutas con `#/`)
 
@@ -98,24 +98,24 @@ Es el botón «Opciones», abajo a la derecha. También se abre sola con `?opcio
 Los grupos que se notan en una página puntual tienen un enlace «Ver» que lleva ahí (Agenda, Piano, Biografía). El panel tiene su propia letra y colores fijos: no cambia con lo que se elige.
 
 - **Portada:**
-  - Cartel (inicial, como Lang Lang);
+  - Cartel (como Lang Lang);
   - Tarjeta (foto entera y tarjeta blanca, como Igor Levit);
-  - Retrato (foto entera con el nombre encima).
+  - Retrato (inicial: foto entera con el nombre encima).
 - **Colores:**
-  - Lapacho (inicial): azul noche `#1d2145` y rosa lapacho `#e9a7b6`;
+  - Lapacho: azul noche `#1d2145` y rosa lapacho `#e9a7b6`;
   - Teatro: bordó `#45141e` y dorado `#e2c27e`;
   - Río: azul petróleo `#0f3440` y arena `#e8c99d`;
-  - Esteros: verde monte `#173328` y verde agua `#a9d6bb`;
+  - Esteros (inicial): verde monte `#173328` y verde agua `#a9d6bb`;
   - Ciruela: berenjena `#33203d` y lila `#d6b8e6`;
   - Grafito: casi negro `#1b1c1e` y celeste `#bcd0e2`.
 
   Todas pasan el contraste AA (texto chico, 4,5:1) sobre blanco y sobre el gris.
-- **Letra de los títulos:** Instrument Serif (inicial, angosta y de afiche), Cormorant Garamond (clásica, de libro), Bodoni Moda (de partituras y sellos discográficos), Playfair Display (de revista) o Inter Tight (sin serifa, moderna). Cada una tiene una escala para compensar su ancho, y en el cartel de la portada «COMPOSITOR» se achica si no entra (`--cartel-em`).
-- **Letra del texto:** Hanken Grotesk (inicial), Jost (geométrica) o Source Serif (con serifa, de lectura).
+- **Letra de los títulos:** Instrument Serif (angosta y de afiche), Cormorant Garamond (clásica, de libro), Bodoni Moda (de partituras y sellos discográficos), Playfair Display (inicial, de revista) o Inter Tight (sin serifa, moderna). Cada una tiene una escala para compensar su ancho, y en el cartel de la portada «COMPOSITOR» se achica si no entra (`--cartel-em`).
+- **Letra del texto:** Hanken Grotesk, Jost (inicial, geométrica) o Source Serif (con serifa, de lectura).
 - **Agenda** (en la página Agenda y en el estreno de Composición; el inicio tiene siempre la versión breve):
-  - Calendario (inicial): el día grande a la izquierda y todo el detalle;
+  - Calendario: el día grande a la izquierda y todo el detalle;
   - Tarjetas: dos tarjetas blancas por fila;
-  - Lista: un renglón por fecha, con título, elenco y lugar.
+  - Lista (inicial): un renglón por fecha, con título, elenco y lugar.
 - **Videos:**
   - De a dos (inicial): los cortos en una fila y dos videos por fila, lo más grandes posible;
   - Uno por fila: casi a pantalla completa, como Lang Lang.
@@ -124,7 +124,7 @@ Los grupos que se notan en una página puntual tienen un enlace «Ver» que llev
 - **Fotos:** color (inicial) o blanco y negro, como en las webs de Uchida y Pires.
 - **Menú:** centrado (inicial) o a los lados: el nombre a la izquierda y las secciones a la derecha. Lo de «a los lados» se aplica solo desde 1200 px de ancho, porque más angosto no entra en una línea.
 
-Esteban ya eligió (ver «Diseño elegido»). Para que vuelva a probar, poner `MOSTRAR_OPCIONES = true` en `src/opciones.js`. Si la botonera no vuelve, se pueden borrar de `src/main.jsx` y de `package.json` las letras que no quedaron: el navegador solo descarga las que se usan, pero el proyecto queda más liviano.
+Cuando el diseño quede definitivo, poner `MOSTRAR_OPCIONES = false` en `src/opciones.js`: se oculta el botón y todos ven `inicial`. Recién ahí conviene borrar de `src/main.jsx` y de `package.json` las letras que no quedaron: el navegador solo descarga las que se usan, pero el proyecto queda más liviano.
 
 ## Laboratorio de piano (experimental)
 
@@ -149,9 +149,9 @@ Para quedarse con una idea y borrar las demás: sacar sus grupos de `src/opcione
 
 ## Tipos
 
-- **Playfair Display:** títulos (la elección de Esteban).
-- **Jost:** el texto, las etiquetas y el menú (la elección de Esteban).
-- **Instrument Serif, Cormorant Garamond, Bodoni Moda, Inter Tight, Hanken Grotesk y Source Serif:** las otras opciones de la botonera. Siguen instaladas, pero ya no se descargan.
+- **Playfair Display:** títulos (de entrada).
+- **Jost:** el texto, las etiquetas y el menú (de entrada).
+- **Instrument Serif, Cormorant Garamond, Bodoni Moda, Inter Tight, Hanken Grotesk y Source Serif:** las otras opciones de la botonera. El navegador las descarga solo si alguien las elige.
 
 Todas van por fontsource, sin depender de Google Fonts.
 

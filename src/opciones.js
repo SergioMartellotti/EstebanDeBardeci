@@ -2,13 +2,12 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { aplicarFavicon } from './piano/favicon';
 
 // La botonera de opciones: el cliente prueba portadas, colores, letras y vistas, y la elección queda
-// guardada en su navegador. Cuando decide, la elección se copia acá en `inicial` y MOSTRAR_OPCIONES = false:
-// se oculta el botón «Opciones» y todos ven el diseño elegido (se ignora lo que cada uno haya guardado).
-// Para que vuelva a jugar con las opciones, poner MOSTRAR_OPCIONES = true.
+// guardada en su navegador. Todos entran con `inicial` y desde ahí pueden probar; «Lo inicial» vuelve acá.
+// Para dejar un diseño fijo sin botonera: MOSTRAR_OPCIONES = false (se oculta el botón y todos ven `inicial`).
 // Cada grupo se aplica como un atributo en <html> (data-paleta, data-titulos, data-agenda…) y el CSS hace el resto.
-export const MOSTRAR_OPCIONES = false;
+export const MOSTRAR_OPCIONES = true;
 
-// La elección de Esteban (diciembre de 2026).
+// El diseño de entrada (diciembre de 2026).
 export const inicial = {
   portada: 'retrato',
   paleta: 'esteros',
@@ -176,7 +175,9 @@ export const grupos = [
 export const OpcionesContexto = createContext({ opciones: inicial, elegir: () => {} });
 export const useEleccion = () => useContext(OpcionesContexto);
 
-const CLAVE = 'edb-opciones';
+// Al cambiar `inicial`, cambiar también el número: así lo que cada uno guardó antes se descarta
+// y todos vuelven a entrar con el diseño nuevo.
+const CLAVE = 'edb-opciones-2';
 
 // Solo acepta valores que existan: si una opción guardada se quitó, vuelve a la inicial.
 function validas(o) {
@@ -187,6 +188,7 @@ function validas(o) {
 
 function leerGuardadas() {
   try {
+    localStorage.removeItem('edb-opciones'); // la elección guardada con el diseño de entrada anterior
     return validas(JSON.parse(localStorage.getItem(CLAVE) || '{}'));
   } catch {
     return { ...inicial };

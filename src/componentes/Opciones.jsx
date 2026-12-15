@@ -68,7 +68,7 @@ export default function Opciones({ opciones, elegir, reiniciar, sorpresa }) {
                     <div className="opciones-seccion">
                       <p className="opciones-seccion-titulo">Laboratorio de piano</p>
                       <p className="opciones-ayuda">
-                        Ideas experimentales, apagadas de entrada. En el laboratorio se ven todas juntas.
+                        Ideas experimentales. El ícono con teclas y el menú con notas ya vienen prendidos. En el laboratorio se ven todas juntas.
                       </p>
                       <a className="opciones-laboratorio" href={enlace('laboratorio')}>
                         Abrir el laboratorio
