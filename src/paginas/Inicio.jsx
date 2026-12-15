@@ -1,3 +1,4 @@
+import Cifras from '../componentes/Cifras';
 import Portada from '../componentes/Portada';
 import Premio from '../componentes/Premio';
 import { Titulo } from '../componentes/Encabezado';
@@ -91,14 +92,7 @@ export default function Inicio({ portada }) {
             </Titulo>
             <p className="glosa-texto">{glosa.texto}</p>
           </div>
-          <ul className="cifras">
-            {glosa.cifras.map((c) => (
-              <li key={c.texto}>
-                <span className="cifra-numero">{c.numero}</span>
-                <span className="cifra-texto">{c.texto}</span>
-              </li>
-            ))}
-          </ul>
+          <Cifras lista={glosa.cifras} />
           <Videos lista={[videos.piano[2], videos.direccion[0]]} />
           <p className="centrado">
             <a className="boton" href={enlace('glosa-piano')}>

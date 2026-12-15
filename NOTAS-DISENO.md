@@ -68,7 +68,7 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
 
    Los datos del concurso y el enlace al anuncio oficial se sacaron a pedido del cliente. Cuando Esteban mande su catálogo, va acá una lista de obras.
 6. **Glosa Piano:**
-   - las cifras del canal;
+   - las cifras del canal. Cuentan desde cero cuando aparecen en pantalla, acá y en el inicio (`src/componentes/Cifras.jsx`): 1,6 s cada una, una detrás de la otra, con la curva `--salida`. El año (2012) no cuenta, solo aparece; con «reducir movimiento» ninguna cuenta. Para cambiar una cifra alcanza con editarla en `src/data.js`, con coma decimal y lo que quiera antes o después («96,8 mil», «+1000»);
    - dos bloques de videos: acompañamientos y ópera. Los videos de Esteban tocando y dirigiendo van solo en Piano y Dirección;
    - el recuadro para apoyar el canal (Cafecito y PayPal).
 7. **Clases:** las modalidades (presencial en Corrientes y virtual) y un botón que lleva al formulario con «Clases de piano» ya elegido (`#/contacto/clases`).
@@ -76,6 +76,16 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
    - «Próximos», que hoy está vacío y manda a Instagram;
    - los conciertos pasados, agrupados por año.
 9. **Contacto:** el formulario y las redes.
+
+**Animaciones al recorrer la web** (`src/revelar.js` y «Aparecer al llegar» al final de `styles.css`). Cada bloque aparece una sola vez, cuando llega a la pantalla:
+
+- textos, títulos, tarjetas, fechas y videos suben 24 px y aparecen (0,9 s, curva `--salida`);
+- las fotos se descubren de abajo hacia arriba, como un telón que sube (1,1 s, curva `--telon`), y la imagen se asienta de 106 % a su tamaño;
+- los que entran juntos van uno detrás del otro, 70 ms entre cada uno. Al cambiar de página, el encabezado entra así;
+- la portada y las cifras de Glosa Piano tienen su propia animación;
+- con «reducir movimiento» nada se mueve: los bloques solo aparecen.
+
+Qué se anima está en las dos listas de `src/revelar.js` (`TEXTOS` y `FOTOS`). Para sumar o sacar algo, se agrega o se borra su selector.
 
 **Fotos:** las de Esteban son de celular y verticales. Por eso las fotos grandes entre secciones van dentro del ancho de la página y no a todo el ancho, donde se estiraban (la del Teatro Vera solo mostraba el techo). La foto de la biografía breve del inicio es un recorte vertical, centrado en Esteban.
 

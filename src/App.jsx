@@ -12,6 +12,7 @@ import GlosaPiano from './paginas/GlosaPiano';
 import Inicio from './paginas/Inicio';
 import Laboratorio from './paginas/Laboratorio';
 import Piano from './paginas/Piano';
+import { useRevelar } from './revelar';
 import { useRuta } from './ruta';
 
 const paginas = {
@@ -32,6 +33,7 @@ export default function App() {
   const { opciones, elegir, reiniciar, sorpresa } = useOpciones();
   const Pagina = paginas[pagina];
   const esInicio = !Pagina;
+  useRevelar(`${pagina}/${detalle ?? ''}`);
 
   return (
     <OpcionesContexto.Provider value={{ opciones, elegir }}>

@@ -1,3 +1,4 @@
+import Cifras from '../componentes/Cifras';
 import Encabezado, { Titulo } from '../componentes/Encabezado';
 import { Videos } from '../componentes/Video';
 import { glosa, videos } from '../data';
@@ -25,14 +26,7 @@ export default function GlosaPiano() {
   return (
     <>
       <Encabezado etiqueta="Canal de YouTube" titulo="GLOSA PIANO" bajada={glosa.texto}>
-        <ul className="cifras cifras--claras">
-          {glosa.cifras.map((c) => (
-            <li key={c.texto}>
-              <span className="cifra-numero">{c.numero}</span>
-              <span className="cifra-texto">{c.texto}</span>
-            </li>
-          ))}
-        </ul>
+        <Cifras lista={glosa.cifras} className="cifras--claras" />
         <div className="botones">
           <a className="boton boton--claro" href={glosa.suscribirse} target="_blank" rel="noreferrer">
             Suscribirse al canal
