@@ -1,0 +1,585 @@
+/* Laboratorio de piano (experimental). Todo lo de piano está en esta carpeta: para sacar una idea, se borra
+   su parte acá y su componente. El dibujo de las teclas sigue el de referencia: blancas con contorno y
+   esquinas redondeadas abajo, negras gris oscuro. */
+
+/* --- Teclado que se toca ---------------------------------------------------------------------------- */
+
+.teclado {
+  --t-blanca: #ffffff;
+  --t-borde: #3c3c3c;
+  --t-negra: #4a4a4a;
+  --t-negra-borde: #363636;
+  --t-hover: #f3f3f3;
+  --t-pulsada: color-mix(in srgb, var(--acento) 55%, #ffffff);
+  --t-activa: color-mix(in srgb, var(--acento) 38%, #ffffff);
+  --t-negra-pulsada: var(--acento-txt);
+  --t-etiqueta: var(--suave);
+  --t-etiqueta-activa: var(--acento-txt);
+  position: relative;
+  display: flex;
+  height: var(--t-alto, 220px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sobre fondo oscuro (pie): blancas color crema, negras casi negras y el acento al tocar. */
+.teclado--tema {
+  --t-blanca: var(--sobre-panel);
+  --t-borde: var(--panel);
+  --t-negra: color-mix(in srgb, var(--panel) 40%, #000000);
+  --t-negra-borde: color-mix(in srgb, var(--panel) 40%, #000000);
+  --t-hover: color-mix(in srgb, var(--sobre-panel) 88%, var(--acento));
+  --t-pulsada: var(--acento);
+  --t-negra-pulsada: var(--acento);
+}
+
+.tecla {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.tecla--blanca {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border: 2px solid var(--t-borde);
+  border-left-width: 0;
+  border-radius: 0 0 7px 7px;
+  background: var(--t-blanca);
+  transition: background-color 0.15s ease;
+}
+
+.tecla--blanca:first-child {
+  border-left-width: 2px;
+}
+
+.tecla--negra {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: calc(100% / var(--blancas) * 0.58);
+  height: 62%;
+  border: 2px solid var(--t-negra-borde);
+  border-radius: 0 0 5px 5px;
+  background: var(--t-negra);
+  transition: background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .tecla--blanca:hover {
+    background: var(--t-hover);
+  }
+
+  .tecla--negra:hover {
+    background: color-mix(in srgb, var(--t-negra) 80%, #ffffff);
+  }
+}
+
+.tecla--blanca.tecla--activa {
+  background: var(--t-activa);
+}
+
+.tecla--blanca.tecla--pulsada {
+  background: var(--t-pulsada);
+  box-shadow: inset 0 5px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tecla--negra.tecla--pulsada {
+  background: var(--t-negra-pulsada);
+}
+
+.tecla:focus-visible {
+  outline: 2px solid var(--acento-txt);
+  outline-offset: -7px;
+}
+
+/* Nombre escrito a lo largo de la tecla, de abajo hacia arriba. */
+.tecla-etiqueta {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: 180deg;
+  writing-mode: vertical-rl;
+  color: var(--t-etiqueta);
+  font: 600 0.6875rem/1 var(--texto);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tecla--activa .tecla-etiqueta {
+  color: var(--t-etiqueta-activa);
+}
+
+/* --- Videos en el teclado (carrusel) -------------------------------------------------------------- */
+
+/* El video deja lugar abajo para el teclado: los dos entran juntos en la pantalla. */
+.vt {
+  --alto-vt: max(280px, calc(100svh - var(--cabecera) - 420px));
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.vt-escenario {
+  width: min(100%, calc(var(--alto-vt) * 16 / 9));
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.vt-cinta {
+  display: flex;
+  transition: transform 0.7s var(--salida);
+}
+
+.vt-diapositiva {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.vt-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.vt-flecha {
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vt-flecha:hover {
+  border-color: currentColor;
+}
+
+.vt-cuenta {
+  min-width: 4.5em;
+  opacity: 0.75;
+  font: 600 0.75rem/1 var(--texto);
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.vt-teclado {
+  --t-alto: clamp(150px, 17vw, 230px);
+  width: min(100%, calc(var(--blancas) * 66px));
+}
+
+/* --- Tira de teclas de adorno -------------------------------------------------------------------- */
+
+.franja {
+  --franja-fondo: var(--panel);
+  --franja-blanca: var(--sobre-panel);
+  --franja-negra: color-mix(in srgb, var(--panel) 40%, #000000);
+  position: relative;
+  display: flex;
+  height: var(--franja-alto, 14px);
+  overflow: hidden;
+  background: var(--franja-fondo);
+}
+
+.franja-blanca {
+  flex: 0 0 var(--tecla);
+  height: 100%;
+  border-right: 1px solid var(--franja-fondo);
+  border-radius: 0 0 2px 2px;
+  background: var(--franja-blanca);
+}
+
+.franja-negra {
+  position: absolute;
+  top: 0;
+  width: calc(var(--tecla) * 0.58);
+  height: 60%;
+  border-radius: 0 0 2px 2px;
+  background: var(--franja-negra);
+}
+
+/* Progreso: el fondo se pinta con el acento hasta donde se leyó, y las blancas dejan verlo. */
+.franja--progreso {
+  background: linear-gradient(
+    to right,
+    var(--acento) calc(var(--avance, 0) * 100%),
+    var(--franja-blanca) calc(var(--avance, 0) * 100%)
+  );
+}
+
+.franja--progreso .franja-blanca {
+  background: transparent;
+}
+
+/* Bajo el menú: aparece cuando el menú se vuelve sólido. */
+.cabecera-franja {
+  --franja-alto: 12px;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.cabecera--solida .cabecera-franja {
+  opacity: 1;
+}
+
+.cabecera--abierta .cabecera-franja {
+  display: none;
+}
+
+/* Tecladito de una octava en el menú. En la compu va a la izquierda, a la altura del nombre (así no choca
+   con las secciones aunque la pantalla sea angosta); con el menú «a los lados», justo antes de las
+   secciones; en el celular, dentro del menú abierto y más grande, para tocarlo con el dedo. */
+.cabecera-octava {
+  position: absolute;
+  top: 18px;
+  left: var(--pad);
+  width: 96px;
+  transition: top 0.3s ease;
+}
+
+.cabecera--solida .cabecera-octava {
+  top: 8px;
+}
+
+.cabecera-octava .teclado {
+  --t-alto: 26px;
+}
+
+.cabecera-octava .tecla--blanca {
+  border-width: 1px;
+  border-left-width: 0;
+  border-radius: 0 0 2px 2px;
+}
+
+.cabecera-octava .tecla--blanca:first-child {
+  border-left-width: 1px;
+}
+
+.cabecera-octava .tecla--negra {
+  border-width: 1px;
+  border-radius: 0 0 2px 2px;
+}
+
+@media (min-width: 1200px) {
+  [data-menu='lados'] .cabecera-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  [data-menu='lados'] .cabecera-octava {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .cabecera-octava {
+    position: static;
+    width: min(100%, 300px);
+    margin-top: 44px;
+  }
+
+  .cabecera-octava .teclado {
+    --t-alto: 104px;
+  }
+
+  .cabecera-octava .tecla--blanca {
+    border-width: 2px;
+    border-left-width: 0;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .cabecera-octava .tecla--blanca:first-child {
+    border-left-width: 2px;
+  }
+
+  .cabecera-octava .tecla--negra {
+    border-width: 2px;
+    border-radius: 0 0 4px 4px;
+  }
+}
+
+/* En las tarjetas del inicio: como el dibujo de línea, sobre blanco. */
+.frente-franja {
+  --franja-fondo: var(--tinta);
+  --franja-blanca: var(--blanco);
+  --franja-negra: var(--tinta);
+  --franja-alto: 20px;
+  border-top: 2px solid var(--tinta);
+  border-left: 1px solid var(--tinta);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .frente-enlace:hover .franja--arpegio .franja-blanca {
+    animation: arpegio 1s ease calc(var(--i) * 40ms) both;
+  }
+}
+
+@keyframes arpegio {
+  0%,
+  100% {
+    background: var(--franja-blanca);
+  }
+
+  20% {
+    background: var(--acento);
+  }
+}
+
+/* --- Teclado del pie ------------------------------------------------------------------------------- */
+
+.pie--teclado {
+  padding-top: 0;
+}
+
+.pie-teclado {
+  margin: 0 calc(-1 * var(--pad)) clamp(48px, 6vw, 80px);
+}
+
+/* El paño de color que tienen los pianos sobre las teclas. */
+.pie-teclado::before {
+  content: '';
+  display: block;
+  height: 6px;
+  background: var(--acento);
+}
+
+.pie-teclado .teclado {
+  --t-alto: clamp(110px, 11vw, 160px);
+}
+
+.pie-teclado-nota {
+  margin-top: 14px;
+  padding-inline: var(--pad);
+  color: var(--sobre-panel-suave);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* --- Página del laboratorio ------------------------------------------------------------------------ */
+
+.lab-texto {
+  max-width: 68ch;
+  margin: 0 auto 26px;
+  color: var(--suave);
+}
+
+.lab-texto--centrado {
+  text-align: center;
+}
+
+.lab-usar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 40px;
+}
+
+.lab-usar-texto {
+  margin-right: 6px;
+  color: var(--suave);
+  font: 600 0.6875rem/1 var(--texto);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lab-usar-opcion {
+  padding: 9px 16px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  font: 600 0.8125rem/1 var(--texto);
+  cursor: pointer;
+}
+
+.lab-usar-opcion:hover {
+  border-color: var(--tinta);
+}
+
+.lab-usar-opcion[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.lab-teclado {
+  --t-alto: clamp(150px, 24vw, 250px);
+}
+
+.lab-ultima {
+  margin-top: 16px;
+  color: var(--suave);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.lab-muestras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.lab-muestra figcaption {
+  margin-top: 22px;
+  color: var(--suave);
+  font: 600 0.6875rem/1 var(--texto);
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.lab-menu-falso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 14px;
+  background: var(--panel);
+  color: var(--sobre-panel);
+}
+
+.lab-menu-nombre {
+  color: var(--acento);
+  font: 600 0.75rem/1 var(--texto);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.lab-menu-items {
+  font: 500 0.625rem/1.4 var(--texto);
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.frentes.lab-frentes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lab-oscuro {
+  padding-top: 36px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.lab-oscuro::before {
+  content: '';
+  display: block;
+  height: 6px;
+  background: var(--acento);
+}
+
+.lab-oscuro .teclado {
+  --t-alto: clamp(110px, 12vw, 160px);
+}
+
+.lab-escala {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lab-escala button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 4px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 0 0 8px 8px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 600 0.625rem/1.2 var(--texto);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lab-escala button:hover {
+  border-color: var(--tinta);
+}
+
+.lab-escala button:active {
+  background: color-mix(in srgb, var(--acento) 40%, #ffffff);
+}
+
+.lab-escala-nota {
+  color: var(--acento-txt);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: calc(1.375rem * var(--display-escala));
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lab-iconos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 64px;
+}
+
+.lab-icono > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.lab-icono img {
+  filter: none !important;
+}
+
+.lab-icono figcaption {
+  margin-top: 16px;
+  color: var(--suave);
+  font: 600 0.6875rem/1 var(--texto);
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .lab-muestras,
+  .frentes.lab-frentes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-escala {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tecla-etiqueta {
+    bottom: 10px;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-cinta {
+    transition: none;
+  }
+}
