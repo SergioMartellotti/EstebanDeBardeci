@@ -2355,6 +2355,21 @@ figcaption {
   .pie-arriba {
     grid-template-columns: 1fr;
   }
+
+  /* Con el pie en una sola columna, los enlaces van de a dos por renglón (secciones y redes). */
+  .pie-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+}
+
+/* En el celular, para que el inicio no quede tan largo, se ocultan dos fotos del inicio:
+   la de la biografía breve (Esteban dirigiendo) y la del Teatro Vera desde el piano. */
+@media (max-width: 640px) {
+  .bio-breve-foto--dirigiendo,
+  .banda-foto--teatro {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {

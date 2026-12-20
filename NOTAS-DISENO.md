@@ -45,6 +45,8 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
    4. una biografía breve;
    5. los últimos conciertos, en versión breve: tres fechas con día, título y lugar (el detalle está en Agenda);
    6. la foto del Teatro Vera desde el piano;
+
+   En el celular (hasta 640 px) se ocultan la foto de la biografía breve (Esteban dirigiendo) y la del Teatro Vera, para que el inicio no quede tan largo (pedido del 2026-12-20).
    7. GLOSA PIANO, con cifras y tres videos;
    8. el aviso de clases.
 2. **Biografía:**
@@ -76,6 +78,8 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
    - «Próximos», que hoy está vacío y manda a Instagram;
    - los conciertos pasados, agrupados por año.
 9. **Contacto:** el formulario y las redes.
+
+**Pie:** en compu, el nombre y dos columnas (secciones y redes). Cuando pasa a una sola columna (hasta 900 px), los enlaces van de a dos por renglón para que no quede tan largo.
 
 **Animaciones al recorrer la web** (`src/revelar.js` y «Aparecer al llegar» al final de `styles.css`). Cada bloque aparece una sola vez, cuando llega a la pantalla:
 
