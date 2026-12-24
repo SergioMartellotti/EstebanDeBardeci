@@ -7,7 +7,12 @@ export default function Composicion() {
 
   return (
     <>
-      <Encabezado etiqueta="Composición · Premio ANBA–FNA 2026" titulo={`«${premio.obra}»`} bajada={premio.texto} />
+      <Encabezado
+        etiqueta={'Composición · Premio ANBA–\u2060FNA 2026'}
+        titulo={`«${premio.obra}»`}
+        bajada={premio.texto}
+        foto={fotosEstreno[1]}
+      />
 
       <section className="seccion" aria-labelledby="obra-titulo">
         <div className="contenedor obra">

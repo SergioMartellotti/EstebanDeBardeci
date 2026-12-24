@@ -1,7 +1,7 @@
 import Cifras from '../componentes/Cifras';
 import Encabezado, { Titulo } from '../componentes/Encabezado';
 import { Videos } from '../componentes/Video';
-import { glosa, videos } from '../data';
+import { fotos, glosa, videos } from '../data';
 
 const bloques = [
   {
@@ -25,7 +25,7 @@ const bloques = [
 export default function GlosaPiano() {
   return (
     <>
-      <Encabezado etiqueta="Canal de YouTube" titulo="GLOSA PIANO" bajada={glosa.texto}>
+      <Encabezado etiqueta="Canal de YouTube" titulo="GLOSA PIANO" bajada={glosa.texto} foto={fotos.teatroVera} posicion="50% 78%">
         <Cifras lista={glosa.cifras} className="cifras--claras" />
         <div className="botones">
           <a className="boton boton--claro" href={glosa.suscribirse} target="_blank" rel="noreferrer">

@@ -7,10 +7,13 @@ import { Videos } from '../componentes/Video';
 import { actualidad, biografia, conciertos, fotos, glosa, videos } from '../data';
 import { useEleccion } from '../opciones';
 import FranjaTeclado from '../piano/FranjaTeclado';
+import PianoPc, { useCompu } from '../piano/PianoPc';
 import { enlace } from '../ruta';
 
 export default function Inicio({ portada }) {
   const { opciones } = useEleccion();
+  const enCompu = useCompu();
+  const conPiano = enCompu && (opciones.piano === 'inicio' || opciones.piano === 'ambos');
   return (
     <>
       <Portada variante={portada} />
@@ -78,9 +81,11 @@ export default function Inicio({ portada }) {
         </div>
       </section>
 
-      {/* Foto grande entre secciones, como en la web de Igor Levit. */}
-      <figure className="banda-foto banda-foto--teatro">
+      {/* Foto grande entre secciones, como en la web de Igor Levit. Está sacada desde el atril del piano: en la
+          compu, debajo va el teclado, como si uno estuviera sentado ahí. */}
+      <figure className={`banda-foto banda-foto--teatro${conPiano ? ' banda-foto--con-piano' : ''}`}>
         <img src={fotos.teatroVera.src} alt={fotos.teatroVera.alt} loading="lazy" />
+        {conPiano && <PianoPc />}
         <figcaption>Teatro Oficial Juan de Vera, desde el atril del piano.</figcaption>
       </figure>
 

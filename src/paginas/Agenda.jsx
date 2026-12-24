@@ -1,6 +1,6 @@
 import Encabezado from '../componentes/Encabezado';
 import { Concierto } from '../componentes/Programa';
-import { conciertos, redes } from '../data';
+import { conciertos, fotos, redes } from '../data';
 
 // Agrupa los conciertos por año, como un programa de temporada.
 function porAnio(lista) {
@@ -22,6 +22,8 @@ export default function Agenda() {
         etiqueta="Agenda"
         titulo="Conciertos"
         bajada="Recitales, conciertos con orquesta y estrenos. Las fechas nuevas se anuncian primero en Instagram."
+        foto={fotos.coroNacional}
+        posicion="50% 62%"
       />
 
       <section className="seccion seccion--gris" aria-labelledby="proximos-titulo">

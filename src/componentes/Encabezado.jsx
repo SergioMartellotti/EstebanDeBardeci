@@ -1,7 +1,14 @@
-// La franja de color con la que empieza cada página interna (etiqueta, título y bajada).
-export default function Encabezado({ etiqueta, titulo, bajada, children }) {
+import { useEleccion } from '../opciones';
+
+// Cómo empieza cada página interna (etiqueta, título y bajada). En la botonera se elige entre la franja de
+// color, una foto del tema detrás (`foto`, con `posicion` para elegir qué parte se ve) o sin franja.
+export default function Encabezado({ etiqueta, titulo, bajada, foto, posicion = '50% 40%', children }) {
+  const { opciones } = useEleccion();
+  const conFoto = foto && opciones.encabezado === 'foto';
   return (
-    <section className="encabezado">
+    <section className={`encabezado${conFoto ? ' encabezado--foto' : ''}`}>
+      {/* De fondo, detrás del título: la foto ya está descripta donde aparece entera. */}
+      {conFoto && <img className="encabezado-foto" src={foto.src} alt="" style={{ objectPosition: posicion }} />}
       <div className="encabezado-texto">
         <p className="etiqueta etiqueta--clara">{etiqueta}</p>
         <h1 className="encabezado-titulo">{titulo}</h1>

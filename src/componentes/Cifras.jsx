@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
+import { useEleccion } from '../opciones';
 
 // Las cifras del canal (suscriptores, reproducciones…). Cuando aparecen en pantalla, cada número sube
 // un poco y cuenta desde cero hasta su valor, uno detrás del otro. Una sola vez por visita a la página.
 // Los años (2012) no cuentan: no son una cantidad, solo aparecen.
-// Con «reducir movimiento» en el sistema, no cuentan: solo aparecen, sin moverse.
+// Con «reducir movimiento» en el sistema, o con las animaciones suaves de la botonera, no cuentan: solo aparecen.
 
 const DURACION = 1600; // ms que tarda cada número en llegar
 const ESCALON = 90; // ms entre un número y el siguiente
@@ -25,13 +26,15 @@ function partir(texto) {
 const escribir = (p, v) => `${p.antes}${v.toFixed(p.decimales).replace('.', ',')}${p.despues}`;
 
 export default function Cifras({ lista, className = '' }) {
+  const { opciones } = useEleccion();
+  const { movimiento } = opciones;
   const ref = useRef(null);
 
   // Antes de pintar, para que no se vea el número final y después el cero.
   useLayoutEffect(() => {
     const ul = ref.current;
     if (!('IntersectionObserver' in window)) return;
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = movimiento !== 'telon' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const numeros = [...ul.querySelectorAll('.cifra-cuenta')];
     const partes = numeros.map((n) => (quieto ? null : partir(n.dataset.final)));
     let cuadro;
@@ -72,7 +75,7 @@ export default function Cifras({ lista, className = '' }) {
         n.textContent = n.dataset.final;
       });
     };
-  }, [lista]);
+  }, [lista, movimiento]);
 
   return (
     <ul ref={ref} className={`cifras ${className}`.trim()}>

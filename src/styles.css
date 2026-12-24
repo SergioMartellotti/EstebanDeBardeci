@@ -1,8 +1,7 @@
 /* Esteban de Bardeci. Sitio de solista, en la línea de las webs de Lang Lang, Mitsuko Uchida, Maria João Pires
    e Igor Levit: menú centrado arriba, una franja de color propia (azul noche en la paleta inicial), títulos en
    una serif de afiche y listas con forma de programa de mano. Colores, letras, agenda, videos, fotos y menú
-   cambian desde la botonera de opciones (atributos data-paleta, data-titulos, data-texto, data-agenda,
-   data-videos, data-fotos y data-menu en <html>). */
+   cambian desde la botonera de opciones (un atributo data-… en <html> por cada grupo de src/opciones.js). */
 
 :root {
   --blanco: #ffffff;
@@ -22,13 +21,25 @@
 
   --display: 'Instrument Serif', 'Times New Roman', serif;
   --display-peso: 400;
-  --display-escala: 1;
+  /* Cada letra compensa su ancho (--letra-escala) y la botonera elige el tamaño (--titulos-escala). */
+  --letra-escala: 1;
+  --titulos-escala: 1;
+  --display-escala: calc(var(--letra-escala) * var(--titulos-escala));
   --cartel-em: 5;
   --texto: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
 
   --ancho: 1240px;
   --pad: clamp(20px, 5vw, 72px);
   --cabecera: 78px;
+  --aire: clamp(64px, 9vw, 128px);
+  --renglon: 54ch; /* unas 75 letras por renglón: más largo cansa, sobre todo en tabletas */
+  /* Detrás del menú, sobre las fotos de portada: sin esto, el menú no se lee encima de la frente iluminada. */
+  --sombra-menu: linear-gradient(
+    rgba(0, 0, 0, 0.74),
+    rgba(0, 0, 0, 0.62) 64px,
+    rgba(0, 0, 0, 0.24) 150px,
+    transparent 240px
+  );
   --salida: cubic-bezier(0.22, 1, 0.36, 1);
   --telon: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -81,33 +92,131 @@
   --caja: #1d5364;
 }
 
+/* Negro de piano lustrado y marfil, como las teclas. */
+[data-paleta='marfil'] {
+  --tinta: #161513;
+  --panel: #121212;
+  --sobre-panel-suave: #bdb7ab;
+  --acento: #e9dcc0;
+  --acento-txt: #6f5825;
+  --caja: #38322a;
+}
+
+/* Madera oscura y miel. */
+[data-paleta='caoba'] {
+  --tinta: #211511;
+  --panel: #3b1d14;
+  --sobre-panel-suave: #d6c1b6;
+  --acento: #e8b48a;
+  --acento-txt: #8a4322;
+  --caja: #6e3420;
+}
+
+/* Azul profundo y celeste. */
+[data-paleta='cielo'] {
+  --tinta: #111c2b;
+  --panel: #123a6b;
+  --sobre-panel-suave: #c0cfe0;
+  --acento: #b7dcf5;
+  --acento-txt: #1f5a9c;
+  --caja: #1d4f8c;
+}
+
+/* Magenta oscuro y amarillo, por el carnaval de Corrientes. */
+[data-paleta='carnaval'] {
+  --tinta: #231420;
+  --panel: #46103a;
+  --sobre-panel-suave: #dbc2d4;
+  --acento: #f4cb66;
+  --acento-txt: #8f1f6e;
+  --caja: #7a1a5c;
+}
+
+/* Fondo de las páginas. --blanco es el fondo y --gris, el de las franjas alternas. */
+[data-fondo='crema'] {
+  --blanco: #fbf7ef;
+  --gris: #f2ebde;
+  --linea: #dbd1bf;
+  --puntos: #aa9f8d;
+  --suave: #57524a;
+}
+
+/* Todo oscuro: el fondo sale del color de la paleta, casi negro. */
+[data-fondo='noche'] {
+  color-scheme: dark;
+  --blanco: color-mix(in srgb, var(--panel) 42%, #0a0a0b);
+  --gris: color-mix(in srgb, var(--panel) 72%, #0a0a0b);
+  --tinta: #f2efe9;
+  --suave: var(--sobre-panel-suave);
+  --acento-txt: var(--acento);
+  --linea: rgba(255, 255, 255, 0.17);
+  --puntos: rgba(255, 255, 255, 0.36);
+}
+
 /* Letra de los títulos. La escala compensa el ancho de cada una: Instrument Serif es angosta. */
 [data-titulos='clasica'] {
   --display: 'Cormorant Garamond Variable', Garamond, 'Times New Roman', serif;
   --display-peso: 500;
-  --display-escala: 1.05;
+  --letra-escala: 1.05;
   --cartel-em: 6.8;
 }
 
 [data-titulos='bodoni'] {
   --display: 'Bodoni Moda Variable', Didot, 'Times New Roman', serif;
   --display-peso: 400;
-  --display-escala: 0.88;
+  --letra-escala: 0.88;
   --cartel-em: 6.85;
 }
 
 [data-titulos='playfair'] {
   --display: 'Playfair Display Variable', Georgia, serif;
   --display-peso: 400;
-  --display-escala: 0.86;
+  --letra-escala: 0.86;
   --cartel-em: 6.8;
 }
 
 [data-titulos='moderna'] {
   --display: 'Inter Tight Variable', 'Segoe UI', system-ui, sans-serif;
   --display-peso: 400;
-  --display-escala: 0.84;
+  --letra-escala: 0.84;
   --cartel-em: 6.5;
+}
+
+[data-titulos='caslon'] {
+  --display: 'Libre Caslon Display', 'Times New Roman', serif;
+  --display-peso: 400;
+  --letra-escala: 0.98;
+  --cartel-em: 6.75;
+}
+
+[data-titulos='marcellus'] {
+  --display: 'Marcellus', 'Times New Roman', serif;
+  --display-peso: 400;
+  --letra-escala: 0.88;
+  --cartel-em: 6.8;
+}
+
+[data-titulos='gloock'] {
+  --display: 'Gloock', Georgia, serif;
+  --display-peso: 400;
+  --letra-escala: 0.84;
+  --cartel-em: 7.3;
+}
+
+[data-titulos='antonio'] {
+  --display: 'Antonio Variable', 'Arial Narrow', sans-serif;
+  --display-peso: 500;
+  --letra-escala: 0.92;
+  --cartel-em: 4.6;
+  --cartel-alto: 1.08; /* sus mayúsculas son más altas que las de las demás */
+}
+
+[data-tamano='chicos'] {
+  --titulos-escala: 0.84;
+}
+
+[data-tamano='grandes'] {
+  --titulos-escala: 1.16;
 }
 
 /* Letra del texto corrido. */
@@ -119,10 +228,31 @@
   --texto: 'Source Serif 4 Variable', Georgia, serif;
 }
 
+[data-texto='nunito'] {
+  --texto: 'Nunito Sans Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-texto='franklin'] {
+  --texto: 'Libre Franklin Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-texto='garamond'] {
+  --texto: 'EB Garamond Variable', Garamond, Georgia, serif;
+}
+
 /* Fotos en blanco y negro, como en las webs de Mitsuko Uchida y Maria João Pires. */
 [data-fotos='bn'] main img,
 [data-fotos='bn'] .portada img {
   filter: grayscale(1);
+}
+
+[data-fotos='calidas'] main img {
+  filter: sepia(0.42) saturate(0.85) contrast(1.03);
+}
+
+/* El filtro lo arma FiltroDuotono.jsx con los colores de la paleta. */
+[data-fotos='duotono'] main img {
+  filter: url('#duotono');
 }
 
 /* --- Base ------------------------------------------------------------------------------------------ */
@@ -135,6 +265,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--cabecera) + 16px);
 }
 
 body {
@@ -169,6 +300,11 @@ blockquote {
 ul {
   padding: 0;
   list-style: none;
+}
+
+p,
+figcaption {
+  text-wrap: pretty;
 }
 
 a {
@@ -219,8 +355,10 @@ button {
   top: 12px;
 }
 
+/* La página empieza dos píxeles por debajo del menú: con la pantalla al 125 %, el borde cae en medio píxel
+   y entre los dos asomaría una línea clara. */
 .principal {
-  padding-top: var(--cabecera);
+  padding-top: calc(var(--cabecera) - 2px);
 }
 
 .principal--inicio {
@@ -252,6 +390,18 @@ button {
 
 .titulo--centrado {
   text-align: center;
+}
+
+/* Textos centrados: renglones parejos, para que no quede una palabra sola al final. En el celular son más
+   largos y alcanza con «pretty». */
+@media (min-width: 641px) {
+  html:not([data-encabezado='claro']) .encabezado-bajada,
+  .premio-texto,
+  .bio-breve-texto p,
+  .texto-largo--centrado > p,
+  .lab-texto--centrado {
+    text-wrap: balance;
+  }
 }
 
 .titulo-texto {
@@ -286,7 +436,12 @@ button {
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease,
+    scale 0.15s var(--salida);
+}
+
+.boton:active {
+  scale: 0.98;
 }
 
 .boton:hover {
@@ -345,17 +500,27 @@ button {
   gap: 10px;
   padding: 24px var(--pad) 18px;
   color: var(--sobre-panel);
+}
+
+/* El color entra de a poco solo en el inicio, al bajar por la portada. Al pasar a otra página cambia en el
+   momento: si no, por un instante quedan letras claras sobre fondo claro. */
+.cabecera:has(+ .principal--inicio) {
   transition:
     background-color 0.3s ease,
-    padding 0.3s ease;
+    padding-block 0.3s ease;
 }
 
 .cabecera--solida {
+  justify-content: center;
+  min-height: var(--cabecera); /* lo mismo que le reserva la página: si mide menos, asoma una línea del fondo */
   padding-block: 14px 12px;
   background: var(--panel);
 }
 
 .cabecera-nombre {
+  /* Más alto para hacer clic, sin mover nada. */
+  margin-block: -6px;
+  padding-block: 6px;
   color: var(--acento);
   font: 600 0.875rem/1 var(--texto);
   letter-spacing: 0.34em;
@@ -391,15 +556,16 @@ button {
 }
 
 /* Menú «a los lados»: el nombre a la izquierda y las secciones a la derecha, en una sola línea.
-   Solo en pantallas anchas, donde entra todo; más angosto queda centrado. */
+   Solo en pantallas anchas, donde entra todo; más angosto queda centrado. Con el tecladito en el menú hace
+   falta más lugar: ese caso está en piano.css. */
 @media (min-width: 1200px) {
-  [data-menu='lados'] .cabecera {
+  [data-menu='lados']:not([data-octava='octava']) .cabecera {
     flex-direction: row;
     justify-content: space-between;
     gap: 40px;
   }
 
-  [data-menu='lados'] .cabecera-menu ul {
+  [data-menu='lados']:not([data-octava='octava']) .cabecera-menu ul {
     justify-content: flex-end;
     gap: 4px 24px;
   }
@@ -435,8 +601,8 @@ button {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 160px;
-  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent);
+  height: 240px;
+  background: var(--sombra-menu);
 }
 
 .cartel-afiche {
@@ -480,7 +646,7 @@ button {
   font-family: var(--display);
   font-weight: var(--display-peso);
   font-size: min(calc(clamp(3.4rem, 7.2vw, 8rem) * var(--display-escala)), calc(100cqi / var(--cartel-em)));
-  line-height: 0.86;
+  line-height: var(--cartel-alto, 0.86);
   letter-spacing: 0.005em;
   text-transform: uppercase;
 }
@@ -546,8 +712,8 @@ button {
   position: absolute;
   inset: 0 0 auto;
   z-index: 1;
-  height: 200px;
-  background: linear-gradient(rgba(0, 0, 0, 0.5), transparent);
+  height: 240px;
+  background: var(--sombra-menu);
 }
 
 .portada--tarjeta .portada-fondo {
@@ -620,9 +786,111 @@ button {
   text-transform: uppercase;
 }
 
+/* 4. Enmarcada: el nombre grande sobre el fondo de la página y el retrato en un marco vertical. */
+.portada--marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+  max-width: 1480px;
+  min-height: calc(clamp(600px, 100svh, 1000px) - var(--cabecera) + 2px);
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 56px) var(--pad);
+}
+
+.marco-nombre {
+  font-family: var(--display);
+  font-weight: var(--display-peso);
+  font-size: calc(clamp(3.5rem, 8.4vw, 8.5rem) * var(--display-escala));
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.marco-roles {
+  margin: 28px 0 22px;
+  color: var(--suave);
+  font: 600 0.8125rem/1.4 var(--texto);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.portada--marco .portada-redes {
+  justify-content: flex-start;
+  margin: 0 0 0 -4px;
+}
+
+.portada--marco :focus-visible {
+  outline-color: var(--acento-txt);
+}
+
+.marco-foto {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.marco-foto img {
+  width: auto;
+  max-width: 100%;
+  height: min(74svh, 760px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 57% 30%;
+}
+
+/* 5. Escenario: el teatro visto desde el piano. */
+.portada--escenario {
+  height: clamp(640px, 100svh, 1040px);
+  background: #14100e;
+  color: #fff;
+}
+
+.portada--escenario .portada-fondo {
+  object-position: 50% 42%;
+}
+
+.portada--escenario::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    var(--sombra-menu),
+    linear-gradient(transparent 38%, rgba(0, 0, 0, 0.8));
+}
+
+.escenario-texto {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--pad) clamp(40px, 8vh, 88px);
+}
+
+.escenario-nombre {
+  font-family: var(--display);
+  font-weight: var(--display-peso);
+  font-size: calc(clamp(3.25rem, 8vw, 8rem) * var(--display-escala));
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.escenario-roles {
+  margin: 20px 0 16px;
+  font: 600 0.8125rem/1.4 var(--texto);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.portada--escenario .portada-redes {
+  justify-content: flex-start;
+  margin: 0 0 0 -4px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .cartel-afiche > *,
   .tarjeta,
+  .escenario-texto,
+  .marco-texto > *,
   .retrato-texto {
     animation: entrar 0.9s var(--salida) both;
   }
@@ -636,7 +904,17 @@ button {
     animation-delay: 0.16s;
   }
 
+  .marco-nombre {
+    animation-delay: 0.06s;
+  }
+
+  .marco-roles,
+  .portada--marco .portada-redes {
+    animation-delay: 0.14s;
+  }
+
   .portada-fondo,
+  .marco-foto img,
   .cartel-foto img {
     animation: aclarar 1.4s ease both;
   }
@@ -667,6 +945,12 @@ button {
   }
 }
 
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
 /* --- El cartel del premio ---------------------------------------------------------------------------- */
 
 .premio-franja {
@@ -691,7 +975,7 @@ button {
 }
 
 .premio-texto {
-  max-width: 72ch;
+  max-width: var(--renglon);
   margin: 0 auto 28px;
   color: rgba(255, 255, 255, 0.92);
   font-size: 1rem;
@@ -710,7 +994,7 @@ button {
 /* --- Secciones ------------------------------------------------------------------------------------------- */
 
 .seccion {
-  padding: clamp(64px, 9vw, 128px) var(--pad);
+  padding: var(--aire) var(--pad);
 }
 
 .seccion--gris {
@@ -755,7 +1039,7 @@ button {
 }
 
 .encabezado-bajada {
-  max-width: 64ch;
+  max-width: var(--renglon);
   margin: 28px auto 0;
   color: var(--sobre-panel-suave);
   font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
@@ -791,8 +1075,10 @@ button {
   transition: transform 0.7s var(--salida);
 }
 
-.frente-enlace:hover .frente-foto img {
-  transform: scale(1.035);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .frente-enlace:hover .frente-foto img {
+    transform: scale(1.035);
+  }
 }
 
 .frente-titulo {
@@ -804,6 +1090,7 @@ button {
 }
 
 .frente-texto {
+  max-width: var(--renglon);
   margin-bottom: 18px;
   color: var(--suave);
   font-size: 1rem;
@@ -829,7 +1116,7 @@ button {
   gap: clamp(40px, 6vw, 96px);
   width: min(calc(100% - 2 * var(--pad)), var(--ancho));
   margin: 0 auto;
-  padding-bottom: clamp(64px, 9vw, 128px);
+  padding-bottom: var(--aire);
 }
 
 .bio-breve-texto {
@@ -895,7 +1182,7 @@ button {
    a todo el ancho se estiraban y se veía solo el techo del teatro). */
 .banda-foto {
   width: min(calc(100% - 2 * var(--pad)), var(--ancho));
-  margin: clamp(64px, 9vw, 128px) auto 0;
+  margin: var(--aire) auto 0;
 }
 
 .banda-foto img {
@@ -907,7 +1194,7 @@ button {
 }
 
 .banda-foto--aislada {
-  margin-bottom: clamp(64px, 9vw, 128px);
+  margin-bottom: var(--aire);
 }
 
 .banda-foto--teatro img {
@@ -1015,6 +1302,7 @@ button {
   font-family: var(--display);
   font-weight: var(--display-peso);
   font-size: calc(clamp(2.75rem, 5vw, 3.75rem) * var(--display-escala));
+  font-variant-numeric: lining-nums;
   line-height: 0.9;
 }
 
@@ -1217,6 +1505,7 @@ button {
 }
 
 .filas dd {
+  max-width: var(--renglon);
   color: var(--suave);
   font-size: 1rem;
   line-height: 1.55;
@@ -1269,6 +1558,7 @@ button {
 }
 
 .bio-texto > p:not(.bio-destacado) {
+  max-width: var(--renglon);
   margin-bottom: 20px;
   color: var(--suave);
   font-size: 1.0625rem;
@@ -1346,7 +1636,7 @@ figcaption {
 }
 
 .texto-largo > p {
-  max-width: 62ch;
+  max-width: var(--renglon);
   margin-bottom: 18px;
   color: var(--suave);
   font-size: 1.0625rem;
@@ -1425,12 +1715,15 @@ figcaption {
 }
 
 .glosa-texto {
+  max-width: var(--renglon);
   color: var(--suave);
   font-size: 1.0625rem;
   line-height: 1.7;
 }
 
 .cifras {
+  --hueco: calc(25cqi - 45px); /* lo que le queda a cada número adentro de su columna */
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: clamp(40px, 5vw, 64px);
@@ -1450,14 +1743,19 @@ figcaption {
   border-left: 0;
 }
 
+/* El número nunca es más grande que su columna: «96,8 mil» entra en un renglón con todas las letras. */
 .cifra-numero {
   display: inline-grid;
   align-self: flex-start;
   justify-items: end;
   font-family: var(--display);
   font-weight: var(--display-peso);
-  font-size: calc(clamp(2.5rem, 4.6vw, 4rem) * var(--display-escala));
-  font-variant-numeric: tabular-nums;
+  font-size: min(
+    calc(clamp(2.5rem, 4.6vw, 4rem) * var(--display-escala)),
+    calc(var(--hueco) * 0.29 * var(--letra-escala))
+  );
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
 }
 
@@ -1523,8 +1821,11 @@ figcaption {
 
 /* Videos grandes, como en la web de Lang Lang. Ninguno pasa del alto de la pantalla (sin el menú),
    así se ve entero sin tener que mover la página. */
-.contenedor--videos {
-  max-width: 1600px;
+@media (min-width: 1500px) {
+  /* Recién acá sobra ancho de verdad: con menos, la diferencia con las otras secciones parece un error. */
+  .contenedor--videos {
+    max-width: 1600px;
+  }
 }
 
 .videos-bloque {
@@ -1604,9 +1905,24 @@ figcaption {
     opacity 0.3s ease;
 }
 
-.video-boton:hover img {
-  transform: scale(1.03);
-  opacity: 0.88;
+@media (hover: hover) {
+  .video-boton:hover img {
+    opacity: 0.88;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video-boton:hover img {
+    transform: scale(1.03);
+  }
+
+  .video-boton:hover .video-play {
+    transform: scale(1.08);
+  }
+}
+
+.video-boton:active .video-play {
+  transform: scale(0.96);
 }
 
 .video-play {
@@ -1629,11 +1945,7 @@ figcaption {
   top: 21px;
   border-style: solid;
   border-width: 11px 0 11px 18px;
-  border-color: transparent transparent transparent var(--tinta);
-}
-
-.video-boton:hover .video-play {
-  transform: scale(1.08);
+  border-color: transparent transparent transparent var(--panel);
 }
 
 .video-marco iframe {
@@ -1691,6 +2003,7 @@ figcaption {
   color: var(--acento-txt);
   font-family: var(--display);
   font-size: calc(3rem * var(--display-escala));
+  font-variant-numeric: lining-nums;
   line-height: 1;
 }
 
@@ -1703,13 +2016,18 @@ figcaption {
 }
 
 .modalidades p {
+  max-width: var(--renglon);
   color: var(--suave);
 }
 
 .aviso-clases {
   padding: clamp(56px, 7vw, 96px) var(--pad);
-  background: var(--panel);
-  color: var(--sobre-panel);
+  background: var(--caja); /* distinto del pie, que viene justo debajo */
+  color: #fff;
+}
+
+.aviso-clases .etiqueta {
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .aviso-clases-dentro {
@@ -1759,18 +2077,35 @@ figcaption {
 .formulario textarea {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid var(--linea);
+  /* Más oscuro que las líneas del resto del sitio: marca dónde se escribe. */
+  border: 1px solid color-mix(in srgb, var(--tinta) 52%, var(--blanco));
   border-radius: 0;
   background: var(--blanco);
   color: var(--tinta);
   font: 400 1.0625rem/1.5 var(--texto);
 }
 
+/* La flecha del navegador queda pegada al borde: va una propia, a la misma distancia que el texto. */
+.formulario select {
+  appearance: none;
+  padding-right: 44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position:
+    right 21px top 52%,
+    right 16px top 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/* El contorno va encima del borde: se nota y el campo no cambia de tamaño. */
 .formulario input:focus,
 .formulario select:focus,
 .formulario textarea:focus {
-  border-color: var(--tinta);
-  outline: none;
+  outline: 2px solid var(--acento-txt);
+  outline-offset: -1px;
 }
 
 .formulario .boton {
@@ -1820,6 +2155,7 @@ figcaption {
 
 .pie {
   padding: clamp(56px, 7vw, 96px) var(--pad) 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12); /* se nota cuando arriba hay una sección oscura */
   background: var(--panel);
   color: var(--sobre-panel);
 }
@@ -1891,7 +2227,8 @@ figcaption {
 }
 
 /* --- Botonera de opciones ------------------------------------------------------------------------------- */
-/* Con su propia letra y colores fijos: no cambia cuando se eligen otras letras o paletas. */
+/* Con su propia letra y colores fijos: no cambia cuando se eligen otras letras o fondos. Solo los esquemas
+   (VistaOpcion.jsx) toman los colores de la paleta elegida. */
 
 .opciones {
   --op-letra: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
@@ -1908,11 +2245,19 @@ figcaption {
   align-items: flex-end;
   gap: 12px;
   color: var(--op-tinta);
-  font-family: var(--op-letra);
+  color-scheme: light;
+  font: 400 1rem/1.5 var(--op-letra);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.opciones :focus-visible {
+  outline-color: var(--op-tinta);
 }
 
 .opciones-boton {
-  padding: 12px 20px;
+  min-height: 44px;
+  padding: 0 22px;
   border: 0;
   border-radius: 999px;
   background: #fff;
@@ -1922,6 +2267,11 @@ figcaption {
   text-transform: uppercase;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
   cursor: pointer;
+  transition: scale 0.15s var(--salida);
+}
+
+.opciones-boton:active {
+  scale: 0.97;
 }
 
 .opciones--abierta .opciones-boton {
@@ -1932,12 +2282,33 @@ figcaption {
 .opciones-panel {
   display: flex;
   flex-direction: column;
-  width: min(392px, calc(100vw - 36px));
-  max-height: calc(100svh - 100px);
+  width: min(500px, calc(100vw - 36px));
+  max-height: calc(100svh - 92px);
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(23, 24, 43, 0.06),
+    0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Sale del botón: por eso crece desde abajo a la derecha. */
+@media (prefers-reduced-motion: no-preference) {
+  .opciones-pestanas {
+    scroll-behavior: smooth;
+  }
+
+  .opciones-panel {
+    transform-origin: 100% 100%;
+    transition:
+      opacity 0.2s var(--salida),
+      scale 0.2s var(--salida);
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
 }
 
 .opciones-cabeza {
@@ -1945,12 +2316,11 @@ figcaption {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--op-linea);
+  padding: 20px 24px 14px;
 }
 
 .opciones-titulo {
-  font-size: 1rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -1958,21 +2328,57 @@ figcaption {
 .opciones-ayuda {
   margin-top: 2px;
   color: var(--op-suave);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
 .opciones-cabeza button {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
+  margin: -4px -8px 0 0;
   border: 0;
   border-radius: 50%;
   background: var(--op-fondo);
   color: var(--op-tinta);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.opciones-pestanas {
+  display: flex;
+  flex: none;
+  gap: 20px;
+  padding: 0 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--op-linea);
+  scrollbar-width: none;
+}
+
+.opciones-pestanas button {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--op-suave);
+  font: 600 0.875rem/1 var(--op-letra);
+  cursor: pointer;
+}
+
+.opciones-pestanas button:hover {
+  color: var(--op-tinta);
+}
+
+.opciones-pestanas button[aria-selected='true'] {
+  border-bottom-color: var(--op-tinta);
+  color: var(--op-tinta);
+}
+
+.opciones-pestanas button:focus-visible {
+  outline-offset: -4px;
 }
 
 .opciones-cuerpo {
@@ -1980,40 +2386,95 @@ figcaption {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 4px 20px;
+  padding: 20px 24px 8px;
+  scroll-padding-block: 12px;
+  scrollbar-width: thin;
 }
 
+.opciones-intro {
+  margin-bottom: 18px;
+  color: var(--op-suave);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.opciones-intro a {
+  color: var(--op-tinta);
+  font-weight: 600;
+}
+
+/* Estilos: combinaciones armadas, en miniatura. */
+.estilos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 14px;
+}
+
+.estilo {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px 12px;
+  border: 1px solid var(--op-linea);
+  border-radius: 14px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.estilo > .opciones-nombre,
+.estilo-nota {
+  padding-inline: 8px;
+}
+
+.estilo-vista {
+  position: relative;
+  display: grid;
+  height: 104px;
+  margin-bottom: 11px;
+  padding-bottom: 26px;
+  /* Los dos colores en un solo fondo: con dos capas, el de abajo asoma en las esquinas. */
+  background: linear-gradient(var(--estilo-panel) calc(100% - 26px), var(--estilo-fondo) 0);
+  box-shadow: 0 0 0 1px rgba(23, 24, 43, 0.08);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.estilo-fondo {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding-inline: 10px;
+}
+
+.estilo-fondo span {
+  width: 26px;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.estilo-nota {
+  margin-top: 2px;
+  color: var(--op-suave);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+/* Un grupo de opciones. */
 .opciones-grupo {
   position: relative;
+  min-width: 0;
   margin: 0;
-  padding: 16px 0;
+  padding: 0 0 26px;
   border: 0;
-  border-bottom: 1px solid var(--op-linea);
-}
-
-.opciones-bloque:last-child .opciones-grupo {
-  border-bottom: 0;
-}
-
-/* Laboratorio de piano: un recuadro gris antes de sus grupos. */
-.opciones-seccion {
-  margin-top: 18px;
-  padding: 14px 16px 16px;
-  border-radius: 10px;
-  background: var(--op-fondo);
-}
-
-.opciones-seccion-titulo {
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.opciones-laboratorio {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--op-tinta);
-  font-size: 0.8125rem;
-  font-weight: 600;
 }
 
 .opciones-grupo legend {
@@ -2021,10 +2482,7 @@ figcaption {
   width: 100%;
   margin-bottom: 10px;
   padding: 0;
-  color: var(--op-suave);
-  font: 700 0.6875rem/1.2 var(--op-letra);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 700 0.9375rem/1.3 var(--op-letra);
 }
 
 .opciones-lista,
@@ -2034,24 +2492,38 @@ figcaption {
 
 .opciones-ver {
   position: absolute;
-  top: 13px;
+  top: -6px;
   right: 0;
-  padding: 2px 0;
-  color: var(--op-tinta);
-  font-size: 0.75rem;
+  padding: 6px 0;
+  color: var(--op-suave);
+  font-size: 0.8125rem;
   font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.opciones-ver:hover {
+  color: var(--op-tinta);
 }
 
 .opciones-lista {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.opciones-lista--colores,
-.opciones-lista--letras {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.opciones-lista--colores {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Los dibujos que vienen de a cuatro van en una sola fila: con tres columnas quedaba uno suelto. */
+.opciones-lista--fotos,
+.opciones-lista--dibujo:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.opciones-lista--botones {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .opciones-opcion {
@@ -2059,24 +2531,21 @@ figcaption {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  padding: 6px 6px 10px;
   border: 1px solid var(--op-linea);
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
+  text-align: center;
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
 }
 
-.opciones-opcion:hover {
-  border-color: #b9b8c3;
-}
-
+/* Invisible pero del tamaño de la tarjeta: así, al avanzar con el teclado, el panel baja hasta verla entera. */
 .opciones-opcion input {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 0;
   pointer-events: none;
@@ -2088,42 +2557,48 @@ figcaption {
 }
 
 .opciones-nombre {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
+/* La elegida: borde oscuro, sin mover nada de lugar. */
+.opciones-opcion:has(input:checked),
+.estilo[aria-pressed='true'] {
+  border-color: var(--op-tinta);
+  box-shadow: inset 0 0 0 1px var(--op-tinta);
+}
+
+@media (hover: hover) {
+  .opciones-opcion:not(:has(input:checked)):hover,
+  .estilo:not([aria-pressed='true']):hover {
+    border-color: #a9a8b5;
+  }
+}
+
 /* Botones comunes: píldoras; la elegida, oscura. */
 .opciones-lista--botones .opciones-opcion {
-  padding: 9px 14px;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
   border-radius: 999px;
 }
 
 .opciones-lista--botones .opciones-opcion:has(input:checked) {
-  border-color: var(--op-tinta);
   background: var(--op-tinta);
   color: #fff;
-}
-
-/* Colores y letras: fichas con muestra; la elegida, con borde oscuro y fondo gris. */
-.opciones-lista--colores .opciones-opcion,
-.opciones-lista--letras .opciones-opcion {
-  padding: 10px 6px 9px;
-}
-
-.opciones-lista--colores .opciones-opcion:has(input:checked),
-.opciones-lista--letras .opciones-opcion:has(input:checked) {
-  border-color: var(--op-tinta);
-  background: var(--op-fondo);
-  box-shadow: inset 0 0 0 1px var(--op-tinta);
 }
 
 .opciones-muestra {
   display: flex;
   width: 100%;
-  height: 30px;
+  height: 52px;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 7px;
+}
+
+.opciones-lista--colores .opciones-nombre {
+  font-size: 0.8125rem;
 }
 
 .opciones-muestra span:first-child {
@@ -2134,45 +2609,151 @@ figcaption {
   flex: 1;
 }
 
-.opciones-aa {
+.opciones-palabra {
+  display: grid;
+  height: 58px;
+  place-items: center;
   font-size: 1.75rem;
-  line-height: 1.1;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.opciones-dibujo,
+.opciones-foto {
+  display: block;
+  width: 100%;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px rgba(23, 24, 43, 0.08);
+}
+
+.opciones-foto {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 56% 20%;
+}
+
+.opciones-foto--bn {
+  filter: grayscale(1);
+}
+
+.opciones-foto--calidas {
+  filter: sepia(0.42) saturate(0.85) contrast(1.03);
+}
+
+.opciones-foto--duotono {
+  filter: url('#duotono');
 }
 
 .opciones-nota {
-  margin-top: 10px;
+  padding-top: 10px;
   color: var(--op-suave);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.opciones-nota + .opciones-nota {
+  padding-top: 2px;
 }
 
 .opciones-acciones {
   display: flex;
   gap: 8px;
-  padding: 14px 20px 16px;
+  padding: 14px 24px 18px;
   border-top: 1px solid var(--op-linea);
 }
 
 .opciones-acciones button {
-  flex: 1;
-  padding: 10px 8px;
+  flex: 1 1 auto;
+  min-height: 42px;
+  padding: 0 12px;
   border: 1px solid var(--op-linea);
-  border-radius: 8px;
+  border-radius: 10px;
   background: #fff;
   color: var(--op-tinta);
-  font: 600 0.78rem/1.2 var(--op-letra);
+  font: 600 0.8125rem/1.2 var(--op-letra);
+  white-space: nowrap;
   cursor: pointer;
+  transition: scale 0.15s var(--salida);
 }
 
-.opciones-acciones button:first-child {
+.opciones-acciones button:not(:disabled):active {
+  scale: 0.97;
+}
+
+.opciones-acciones .opciones-copiar {
   border-color: var(--op-tinta);
   background: var(--op-tinta);
   color: #fff;
 }
 
 .opciones-acciones button:disabled {
-  opacity: 0.45;
+  color: #9a9ba7;
   cursor: default;
+}
+
+/* En el celular, el panel es una hoja que sube desde abajo y deja a la vista la mitad de arriba del sitio:
+   si lo tapa entero, no se ve lo que cambia. */
+@media (max-width: 640px) {
+  .opciones--abierta {
+    inset: auto 0 0;
+    gap: 0;
+  }
+
+  .opciones--abierta .opciones-boton {
+    display: none;
+  }
+
+  .opciones-panel {
+    width: 100%;
+    max-height: 58svh;
+    border-radius: 20px 20px 0 0;
+    transform-origin: 50% 100%;
+  }
+
+  .opciones-cabeza {
+    padding: 14px 18px 4px;
+  }
+
+  .opciones-cabeza .opciones-ayuda {
+    display: none;
+  }
+
+  .opciones-pestanas {
+    padding: 0 18px;
+  }
+
+  .opciones-cuerpo {
+    padding: 16px 18px 4px;
+  }
+
+  .opciones-acciones {
+    gap: 6px;
+    padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .opciones-acciones button {
+    padding: 0 6px;
+    font-size: 0.75rem;
+  }
+
+  .opciones-lista--colores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .opciones-lista--dibujo:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .opciones-palabra {
+    height: 48px;
+    font-size: 1.4375rem;
+  }
+
+  .estilo-vista {
+    height: 88px;
+    font-size: 1.5rem;
+  }
 }
 
 /* --- Pantallas medianas y celulares ----------------------------------------------------------------- */
@@ -2180,6 +2761,13 @@ figcaption {
 @media (max-width: 1100px) {
   .glosa-cabeza {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Tabletas y teléfonos acostados: las ocho secciones, en un solo renglón. */
+@media (max-width: 1000px) {
+  .cabecera-menu ul {
+    column-gap: 20px;
   }
 }
 
@@ -2201,13 +2789,22 @@ figcaption {
     z-index: 2;
   }
 
+  /* Más alto para el dedo, sin agrandar la barra. */
+  .cabecera-nombre,
+  .cabecera-boton {
+    margin-block: -12px;
+  }
+
   .cabecera-nombre {
+    padding-block: 16px;
     letter-spacing: 0.24em;
   }
 
   .cabecera-boton {
     display: block;
-    padding: 6px 0;
+    min-height: 46px;
+    margin-right: -14px;
+    padding: 0 14px;
     border: 0;
     background: none;
     color: inherit;
@@ -2279,6 +2876,35 @@ figcaption {
     margin-top: 14px;
   }
 
+  /* En vertical, el texto cae sobre las partituras: necesita más sombra. */
+  .portada--escenario::before {
+    background:
+      var(--sombra-menu),
+      linear-gradient(transparent 36%, rgba(0, 0, 0, 0.86) 72%);
+  }
+
+  /* En una columna, el retrato va arriba y el nombre abajo, los dos a la vista. */
+  .portada--marco {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 28px;
+  }
+
+  .marco-foto {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .marco-foto img {
+    width: 100%;
+    height: min(48svh, 560px);
+    aspect-ratio: auto;
+  }
+
+  .marco-nombre {
+    font-size: calc(clamp(3rem, 14vw, 6rem) * var(--display-escala));
+  }
+
   .frentes,
   .modalidades,
   .galeria {
@@ -2332,6 +2958,7 @@ figcaption {
   }
 
   .cifras {
+    --hueco: calc(50cqi - 45px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2373,6 +3000,14 @@ figcaption {
 }
 
 @media (max-width: 640px) {
+  /* Los tres oficios, en un solo renglón. */
+  .retrato-roles,
+  .escenario-roles,
+  .marco-roles {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+
   .fila {
     grid-template-columns: 1fr;
     row-gap: 4px;
@@ -2445,6 +3080,10 @@ figcaption {
     aspect-ratio: 4 / 5;
   }
 
+  .cifras {
+    --hueco: calc(50cqi - 37px);
+  }
+
   .cifras li {
     padding: 22px 14px;
   }
@@ -2492,6 +3131,17 @@ figcaption {
   }
 }
 
+/* Un botón que además aparece solo: conserva sus propios tiempos al pasar el mouse. */
+.boton[data-revelado] {
+  transition:
+    opacity 0.9s var(--salida) var(--retraso, 0ms),
+    translate 0.9s var(--salida) var(--retraso, 0ms),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    scale 0.15s var(--salida);
+}
+
 /* Con «reducir movimiento»: nada se mueve, solo aparece. */
 @media (prefers-reduced-motion: reduce) {
   [data-revelar] {
@@ -2502,6 +3152,431 @@ figcaption {
   [data-revelar]:not([data-revelado]) {
     opacity: 0;
   }
+
+  .boton:active,
+  .opciones-boton:active,
+  .opciones-acciones button:not(:disabled):active {
+    scale: none;
+  }
+
+  .video-boton:active .video-play {
+    transform: none;
+  }
+}
+
+/* --- Variantes de la botonera ------------------------------------------------------------------------- */
+
+/* Forma de las fotos */
+[data-bordes='suaves']
+  :is(
+    .frente-foto,
+    .bio-breve-foto,
+    .banda-foto img,
+    .foto-vertical img,
+    .foto-ancha img,
+    .galeria img,
+    .marco-foto img,
+    .bio-foto-marco img,
+    .bio-foto-marco::before,
+    .video-marco,
+    .premio,
+    .modalidades li
+  ) {
+  border-radius: 16px;
+}
+
+[data-bordes='arco'] :is(.frente-foto, .bio-breve-foto, .foto-vertical img, .marco-foto img) {
+  border-radius: 50vw 50vw 0 0;
+}
+
+/* La línea va por fuera de la foto; --sobra evita que el telón de la animación la recorte. */
+[data-bordes='marco'] :is(.frente-foto, .bio-breve-foto, .banda-foto > img, .foto-vertical img, .foto-ancha img, .marco-foto img) {
+  outline: 1px solid var(--acento-txt);
+  outline-offset: 9px;
+}
+
+[data-bordes='marco'] :is(.banda-foto, .foto-vertical, .bio-breve-foto) {
+  --sobra: 12px;
+}
+
+[data-bordes='marco'] .frente-foto {
+  margin-bottom: 34px;
+}
+
+[data-bordes='marco'] :is(.banda-foto, .foto-vertical, .foto-ancha) figcaption {
+  margin-top: 24px;
+}
+
+/* Botones */
+[data-botones='redondos'] .boton {
+  border-radius: 999px;
+}
+
+[data-botones='redondos'] :is(.formulario input, .formulario select, .formulario textarea) {
+  border-radius: 14px;
+}
+
+[data-botones='llenos'] .boton:not(.boton--claro, .boton--sin-borde) {
+  border-color: var(--acento-txt);
+  background: var(--acento-txt);
+  color: var(--blanco);
+}
+
+[data-botones='llenos'] .boton:not(.boton--claro, .boton--sin-borde):hover {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+
+[data-botones='llenos'] .boton--claro:not(.boton--sin-borde) {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--panel);
+}
+
+[data-botones='llenos'] .boton--claro:not(.boton--sin-borde):hover {
+  border-color: var(--sobre-panel);
+  background: var(--sobre-panel);
+}
+
+/* Subrayados: el alto se mantiene para que se toquen igual de fácil con el dedo. */
+[data-botones='linea'] .boton:not(.boton--lleno, .boton--sin-borde) {
+  padding-inline: 2px;
+  border-color: transparent;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 1px no-repeat;
+}
+
+[data-botones='linea'] .boton:not(.boton--lleno, .boton--sin-borde):hover {
+  background-size: 100% 2px;
+  color: var(--acento-txt);
+}
+
+[data-botones='linea'] .boton--claro:not(.boton--sin-borde):hover {
+  color: var(--acento);
+}
+
+[data-botones='linea'] .botones {
+  gap: 14px 34px;
+}
+
+/* Comienzo de cada página, «Con foto»: la foto del tema oscurecida con el color de la paleta, para que el
+   título se lea sobre cualquier parte. */
+.encabezado--foto {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(80px, 12vw, 168px) clamp(72px, 10vw, 144px);
+}
+
+.encabezado-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.encabezado--foto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+}
+
+.encabezado--foto :is(.etiqueta, .encabezado-bajada, .cifra-texto) {
+  color: var(--sobre-panel);
+}
+
+/* «Claro»: sin franja, el título a la izquierda sobre el fondo de la página. */
+[data-encabezado='claro'] .encabezado {
+  padding-bottom: clamp(32px, 4vw, 56px);
+  background: var(--blanco);
+  color: var(--tinta);
+  text-align: left;
+}
+
+[data-encabezado='claro'] .encabezado-texto {
+  max-width: var(--ancho);
+  padding-bottom: clamp(40px, 5vw, 72px);
+  border-bottom: 1px solid var(--linea);
+}
+
+[data-encabezado='claro'] .encabezado :is(.etiqueta, .boton--sin-borde) {
+  color: var(--acento-txt);
+}
+
+[data-encabezado='claro'] .encabezado-titulo {
+  color: var(--tinta);
+}
+
+[data-encabezado='claro'] .encabezado-bajada {
+  margin-inline: 0;
+  color: var(--suave);
+}
+
+[data-encabezado='claro'] .encabezado .botones {
+  justify-content: flex-start;
+}
+
+[data-encabezado='claro'] .encabezado :focus-visible {
+  outline-color: var(--acento-txt);
+}
+
+[data-encabezado='claro']:not([data-botones='llenos']) .encabezado .boton--claro {
+  color: var(--tinta);
+}
+
+[data-encabezado='claro']:not([data-botones='llenos'], [data-botones='linea']) .encabezado .boton--claro:hover {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+[data-encabezado='claro'][data-botones='llenos'] .encabezado .boton--claro:not(.boton--sin-borde) {
+  border-color: var(--acento-txt);
+  background: var(--acento-txt);
+  color: var(--blanco);
+}
+
+[data-encabezado='claro'] .cifras--claras,
+[data-encabezado='claro'] .cifras--claras li {
+  border-color: var(--linea);
+}
+
+[data-encabezado='claro'] .cifras--claras .cifra-numero {
+  color: var(--tinta);
+}
+
+[data-encabezado='claro'] .cifras--claras .cifra-texto {
+  color: var(--suave);
+}
+
+/* Fondo del menú. «Claro» toma el fondo de la página; en el celular, el menú abierto sigue siendo de color. */
+[data-barra='claro'] .cabecera--solida:not(.cabecera--abierta) {
+  background: var(--blanco);
+  color: var(--tinta);
+  box-shadow: 0 1px 0 var(--linea);
+}
+
+[data-barra='claro'] .cabecera--solida:not(.cabecera--abierta) .cabecera-nombre {
+  color: var(--acento-txt);
+}
+
+[data-barra='claro'] .cabecera--solida:not(.cabecera--abierta) :focus-visible {
+  outline-color: var(--acento-txt);
+}
+
+/* «Vidrio»: el desenfoque va en una capa aparte. Puesto en el menú mismo, el menú abierto del celular
+   (que ocupa toda la pantalla) quedaría encerrado en la altura de la barra. */
+[data-barra='vidrio'] .cabecera--solida:not(.cabecera--abierta) {
+  background: transparent;
+}
+
+[data-barra='vidrio'] .cabecera--solida:not(.cabecera--abierta)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+[data-barra='vidrio'] .principal:not(.principal--inicio) {
+  background: linear-gradient(var(--panel) var(--cabecera), transparent var(--cabecera));
+}
+
+/* Agenda «Cartelera»: una franja de color por concierto, con el día bien grande. */
+[data-agenda='cartelera'] .programa:not(.programa--breve) {
+  gap: 10px;
+}
+
+[data-agenda='cartelera'] .programa:not(.programa--breve) > .concierto,
+[data-agenda='cartelera'] .programa-anio + .programa:not(.programa--breve) > .concierto:first-child {
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  padding: 26px clamp(20px, 3vw, 40px);
+  border: 0;
+  background: var(--panel);
+  color: var(--sobre-panel);
+}
+
+[data-agenda='cartelera'] .programa:not(.programa--breve) .concierto-numero {
+  color: var(--acento);
+  font-size: calc(clamp(3.25rem, 6vw, 5rem) * var(--display-escala));
+}
+
+[data-agenda='cartelera'] .programa:not(.programa--breve) :is(.concierto-mes, .concierto-nota) {
+  color: var(--acento);
+}
+
+[data-agenda='cartelera'] .programa:not(.programa--breve) :is(.concierto-hora, .concierto-elenco, .concierto-obra) {
+  color: var(--sobre-panel-suave);
+}
+
+[data-agenda='cartelera'] .programa:not(.programa--breve) .concierto-titulo {
+  font-size: calc(clamp(1.625rem, 2.6vw, 2.25rem) * var(--display-escala));
+}
+
+@media (max-width: 640px) {
+  [data-agenda='cartelera'] .programa:not(.programa--breve) > .concierto,
+  [data-agenda='cartelera'] .programa-anio + .programa:not(.programa--breve) > .concierto:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding: 22px 20px 24px;
+  }
+
+  [data-agenda='cartelera'] .programa:not(.programa--breve) .concierto-cuando {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+}
+
+/* Agenda «Línea»: una línea de tiempo con un punto por concierto. */
+[data-agenda='linea'] .programa:not(.programa--breve) {
+  margin-left: 6px;
+  border-left: 1px solid var(--puntos);
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) > .concierto,
+[data-agenda='linea'] .programa-anio + .programa:not(.programa--breve) > .concierto:first-child {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+  padding: 0 0 52px clamp(26px, 4vw, 48px);
+  border: 0;
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) > .concierto:last-child {
+  padding-bottom: 8px;
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) > .concierto::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: -7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--acento-txt);
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) .concierto-cuando {
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) .concierto-numero {
+  color: var(--acento-txt);
+  font: 600 0.8125rem/1.6 var(--texto);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) :is(.concierto-mes, .concierto-hora) {
+  margin-top: 0;
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) .concierto-mes {
+  font-size: 0.8125rem;
+}
+
+[data-agenda='linea'] .programa:not(.programa--breve) .concierto-titulo {
+  font-size: calc(clamp(1.75rem, 3vw, 2.5rem) * var(--display-escala));
+}
+
+/* Videos «Destacado»: el primero grande y los demás en filas de tres (o de dos, si son cinco). */
+@media (min-width: 641px) {
+  [data-videos='destacado'] .videos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  [data-videos='destacado'] .videos > .video {
+    grid-column: span 2;
+  }
+
+  [data-videos='destacado'] .videos:has(> :last-child:is(:nth-child(2), :nth-child(3), :nth-child(5))) > .video {
+    grid-column: span 3;
+  }
+
+  [data-videos='destacado'] .videos:not(:has(> :last-child:nth-child(2))) > .video:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, calc(var(--alto-video) * 16 / 9));
+  }
+}
+
+/* Videos «Cinta»: una sola fila que se desliza hacia el costado y se acomoda sola. */
+[data-videos='cinta'] .videos {
+  display: flex;
+  gap: clamp(16px, 2vw, 32px);
+  margin-inline: calc(-1 * var(--pad));
+  padding: 4px var(--pad) 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--pad);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 45%, transparent) transparent;
+}
+
+[data-videos='cinta'] .videos > .video {
+  flex: 0 0 min(84%, 860px, calc(var(--alto-video) * 16 / 9));
+  width: auto;
+  scroll-snap-align: start;
+}
+
+/* Espacio entre secciones */
+[data-aire='justo'] {
+  --aire: clamp(44px, 6vw, 80px);
+}
+
+/* Animaciones: «Suaves» solo aparece, sin moverse; «Sin» deja todo quieto. */
+[data-movimiento='suave'] [data-revelar] {
+  clip-path: none;
+  transition: opacity 0.8s ease var(--retraso, 0ms);
+}
+
+[data-movimiento='suave'] [data-revelar]:not([data-revelado]) {
+  opacity: 0;
+  translate: none;
+  clip-path: none;
+}
+
+[data-movimiento='suave'] [data-revelar='foto'] img {
+  scale: 1;
+  transition: none;
+}
+
+/* La portada también: aparece sin subir. */
+[data-movimiento='suave'] :is(.cartel-afiche > *, .tarjeta, .retrato-texto, .escenario-texto, .marco-texto > *) {
+  animation-name: aparecer;
+}
+
+[data-movimiento='sin'] :is([data-revelar], [data-revelar] img, .cifra-cuenta) {
+  opacity: 1;
+  scale: 1;
+  translate: none;
+  transform: none;
+  clip-path: none;
+  transition: none;
+}
+
+[data-movimiento='sin']
+  :is(.cartel-afiche > *, .cartel-foto img, .retrato-texto, .escenario-texto, .marco-texto > *, .marco-foto img, .portada-fondo) {
+  animation: none;
+}
+
+[data-movimiento='sin'] .tarjeta {
+  animation: none;
+}
+
+/* «Todo quieto» incluye el acercamiento de las fotos al pasar el mouse. */
+[data-movimiento='sin'] :is(.frente-enlace:hover .frente-foto img, .video-boton:hover :is(img, .video-play)) {
+  transform: none;
 }
 
 @media print {

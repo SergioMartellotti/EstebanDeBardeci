@@ -4,6 +4,7 @@ import { actualidad, secciones, videos } from '../data';
 import { grupos, useEleccion } from '../opciones';
 import { urlFavicon } from '../piano/favicon';
 import FranjaTeclado from '../piano/FranjaTeclado';
+import { useCompu } from '../piano/PianoPc';
 import Teclado from '../piano/Teclado';
 import VideosTeclado from '../piano/VideosTeclado';
 import { nombreNota, tocar } from '../piano/sonido';
@@ -52,6 +53,7 @@ function Tarjeta({ a, teclas }) {
 
 export default function Laboratorio() {
   const { opciones } = useEleccion();
+  const enCompu = useCompu();
   const [ultima, setUltima] = useState(null);
   const [colores, setColores] = useState(null);
 
@@ -67,27 +69,33 @@ export default function Laboratorio() {
       <Encabezado
         etiqueta="Laboratorio"
         titulo="Ideas de piano"
-        bajada="Pruebas para elegir con Esteban. Nada de esto aparece en el sitio hasta que se prende acá o en Opciones; lo que no guste, se borra."
+        bajada="Pruebas para elegir con Esteban. Cada una se prende o se apaga acá o en Opciones; lo que no guste, se borra."
       />
 
       <section className="seccion" aria-labelledby="lab-teclado">
         <div className="contenedor contenedor--angosto">
-          <Titulo etiqueta="1 · La base" id="lab-teclado" className="titulo--centrado">
-            Un teclado de verdad
+          <Titulo etiqueta="1 · Para tocar" id="lab-teclado" className="titulo--centrado">
+            Una octava, con las letras de la compu
           </Titulo>
-          <p className="lab-texto">
-            Con las proporciones de un piano: las negras miden poco más de la mitad de una blanca y van corridas como
-            en el instrumento. Se toca con el mouse, con el dedo (se puede deslizar) o con el teclado de la compu:
-            A S D F G H J K para las blancas y W E T Y U para las negras.
+          <p className="lab-texto lab-texto--centrado">
+            Con las proporciones de un piano. En la compu se toca con las letras: A S D F G H J K son las blancas y W E
+            T Y U, las negras. Es una sola octava porque las letras no alcanzan para más. También suena con el mouse y
+            con el dedo, deslizando.
           </p>
-          <Teclado
-            desde={48}
-            blancas={15}
-            teclasPc
-            etiqueta="Teclado de prueba, dos octavas"
-            className="lab-teclado"
-            onTecla={(t) => setUltima(t.midi)}
-          />
+          <Usar grupo="piano" />
+          <Usar grupo="rotulos" texto="En las teclas" />
+          <div className="lab-mueble">
+            <Teclado
+              desde={60}
+              blancas={8}
+              variante="piano"
+              teclasPc={enCompu}
+              rotulos={opciones.rotulos}
+              etiqueta="Piano de prueba, una octava"
+              className="lab-teclado"
+              onTecla={(t) => setUltima(t.midi)}
+            />
+          </div>
           <p className="lab-ultima" aria-live="polite">
             {ultima ? `Sonó: ${nombreNota(ultima)}` : 'Tocá una tecla.'}
           </p>
@@ -165,7 +173,7 @@ export default function Laboratorio() {
             Un teclado para tocar al final
           </Titulo>
           <p className="lab-texto lab-texto--centrado">
-            De lado a lado, arriba del pie de cada página. Entran más teclas cuanto más ancha es la pantalla. Así se ve:
+            De lado a lado, arriba del pie de cada página: entran más teclas cuanto más ancha es la pantalla. O el piano de una octava, solo en la compu. Así se ve el largo:
           </p>
           <Usar grupo="pie" />
           <div className="lab-oscuro">
@@ -199,7 +207,7 @@ export default function Laboratorio() {
 
       <section className="seccion" aria-labelledby="lab-octava">
         <div className="contenedor contenedor--angosto">
-          <Titulo etiqueta="8 · Menú" id="lab-octava" className="titulo--centrado">
+          <Titulo etiqueta="7 · Menú" id="lab-octava" className="titulo--centrado">
             Un tecladito de una octava
           </Titulo>
           <p className="lab-texto lab-texto--centrado">
@@ -213,7 +221,7 @@ export default function Laboratorio() {
 
       <section className="seccion seccion--gris" aria-labelledby="lab-icono">
         <div className="contenedor contenedor--angosto">
-          <Titulo etiqueta="7 · Pestaña" id="lab-icono" className="titulo--centrado">
+          <Titulo etiqueta="8 · Pestaña" id="lab-icono" className="titulo--centrado">
             El ícono de la pestaña
           </Titulo>
           <p className="lab-texto lab-texto--centrado">

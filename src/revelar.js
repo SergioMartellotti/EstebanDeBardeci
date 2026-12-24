@@ -10,6 +10,7 @@ import { useLayoutEffect } from 'react';
 // lo que está adentro de un bloque ya marcado no se anima aparte.
 const TEXTOS = [
   '.premio',
+  '.piano-lugar',
   '.aviso-clases-dentro',
   '.formulario',
   '.contacto-redes',

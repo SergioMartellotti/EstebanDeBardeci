@@ -26,13 +26,27 @@ export function armarTeclas(desde, cantidad) {
   return { blancas, negras };
 }
 
-// Mapa del teclado de la compu, como en los programas de música: A S D F… blancas, W E T Y U… negras.
-const TECLAS_PC = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15 };
+// Mapa del teclado de la compu, como en los programas de música: A S D F… blancas, W E T Y U negras.
+// Alcanza para una octava, de do a do.
+const TECLAS_PC = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12 };
+export const letraDe = (salto) => Object.keys(TECLAS_PC).find((l) => TECLAS_PC[l] === salto)?.toUpperCase();
+
+// Los teclados que se ven en este momento. Las letras tocan solo el último que apareció: así no suenan dos
+// a la vez ni suena uno que quedó fuera de la pantalla.
+const enPantalla = [];
+
+// Si se está escribiendo (el formulario de contacto), las letras son letras. Los radios de la botonera no cuentan.
+const escribiendo = (e) =>
+  e.target instanceof Element &&
+  Boolean(e.target.closest('input:not([type="radio"], [type="checkbox"], [type="button"]), textarea, select, [contenteditable]'));
 
 /**
  * Un teclado que se toca con el mouse, con el dedo (se puede deslizar) o con el teclado.
  * - variante 'linea': como un dibujo de línea (blancas con contorno, negras gris oscuro).
  * - variante 'tema': con los colores de la paleta, para fondos oscuros.
+ * - variante 'piano': blancas marfil y negras con brillo, para el piano de una octava.
+ * - teclasPc: también se toca con las letras de la compu, desde la nota `desdePc`.
+ * - rotulos: qué va escrito en las teclas que tienen letra ('letras', 'notas' o 'lisas').
  * - etiquetas: texto vertical en algunas blancas (por ejemplo, el nombre de un video).
  * - activa: índice de la blanca que queda marcada.
  */
@@ -45,6 +59,8 @@ export default function Teclado({
   onTecla,
   sonido = true,
   teclasPc = false,
+  desdePc = desde,
+  rotulos = 'lisas',
   enfocable = true,
   etiqueta = 'Teclado',
   className = '',
@@ -54,6 +70,7 @@ export default function Teclado({
   const { blancas, negras } = armarTeclas(desde, cantidad);
   const [pulsadas, setPulsadas] = useState(() => new Set());
   const abajo = useRef(false);
+  const caja = useRef(null);
 
   const pulsar = (tecla) => {
     if (sonido) tocar(tecla.midi);
@@ -80,34 +97,67 @@ export default function Teclado({
     };
   }, []);
 
-  // Teclado de la compu (solo donde se pide, por ejemplo en el laboratorio).
+  // Teclado de la compu (solo donde se pide).
   const pulsarRef = useRef(pulsar);
   pulsarRef.current = pulsar;
   const soltarRef = useRef(soltar);
   soltarRef.current = soltar;
   useEffect(() => {
     if (!teclasPc) return undefined;
+    const yo = caja.current;
+    const quitar = () => {
+      const i = enPantalla.indexOf(yo);
+      if (i >= 0) enPantalla.splice(i, 1);
+    };
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        quitar();
+        if (entrada.isIntersecting) enPantalla.push(yo);
+      },
+      { threshold: 0.4 },
+    );
+    observador.observe(yo);
+
     const buscar = (e) => {
-      const escribiendo = e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]');
-      if (e.ctrlKey || e.metaKey || e.altKey || escribiendo) return null;
-      const salto = TECLAS_PC[e.key.toLowerCase()];
-      return salto === undefined ? null : { midi: desde + salto, indice: -1, negra: false };
+      const salto = TECLAS_PC[e.key?.toLowerCase()];
+      return salto === undefined ? null : { midi: desdePc + salto, indice: -1, negra: false };
     };
     const bajar = (e) => {
+      if (enPantalla.at(-1) !== yo || e.ctrlKey || e.metaKey || e.altKey || escribiendo(e)) return;
       const t = buscar(e);
-      if (t && !e.repeat) pulsarRef.current(t);
+      if (!t) return;
+      e.preventDefault(); // Firefox puede tener prendido «buscar al escribir»
+      if (!e.repeat) pulsarRef.current(t);
     };
     const subir = (e) => {
       const t = buscar(e);
       if (t) soltarRef.current(t);
     };
+    // Si se cambia de ventana con una tecla apretada, el navegador no avisa que se soltó.
+    const soltarTodas = () => setPulsadas(new Set());
     window.addEventListener('keydown', bajar);
     window.addEventListener('keyup', subir);
+    window.addEventListener('blur', soltarTodas);
     return () => {
+      observador.disconnect();
+      quitar();
       window.removeEventListener('keydown', bajar);
       window.removeEventListener('keyup', subir);
+      window.removeEventListener('blur', soltarTodas);
     };
-  }, [teclasPc, desde]);
+  }, [teclasPc, desdePc]);
+
+  // Lo que va escrito en una tecla que se puede tocar con la compu.
+  const rotulo = (midi) => {
+    const letra = teclasPc && rotulos !== 'lisas' && letraDe(midi - desdePc);
+    if (!letra) return null;
+    return (
+      <span className="tecla-rotulo" aria-hidden="true">
+        {letra}
+        {rotulos === 'notas' && <span>{nombreNota(midi).split(' ')[0]}</span>}
+      </span>
+    );
+  };
 
   const eventos = (tecla) => ({
     onPointerDown: (e) => {
@@ -130,6 +180,7 @@ export default function Teclado({
 
   return (
     <div
+      ref={caja}
       className={`teclado teclado--${variante} ${className}`}
       role="group"
       aria-label={etiqueta}
@@ -152,6 +203,7 @@ export default function Teclado({
             {...eventos({ ...b, negra: false })}
           >
             {texto && <span className="tecla-etiqueta">{texto}</span>}
+            {rotulo(b.midi)}
           </button>
         );
       })}
@@ -164,7 +216,9 @@ export default function Teclado({
           style={{ left: `${(n.posicion / cantidad) * 100}%` }}
           aria-label={nombreNota(n.midi)}
           {...eventos({ ...n, indice: -1, negra: true })}
-        />
+        >
+          {rotulo(n.midi)}
+        </button>
       ))}
     </div>
   );

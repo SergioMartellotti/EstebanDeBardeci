@@ -12,9 +12,10 @@
   --t-hover: #f3f3f3;
   --t-pulsada: color-mix(in srgb, var(--acento) 55%, #ffffff);
   --t-activa: color-mix(in srgb, var(--acento) 38%, #ffffff);
-  --t-negra-pulsada: var(--acento-txt);
-  --t-etiqueta: var(--suave);
-  --t-etiqueta-activa: var(--acento-txt);
+  --t-negra-pulsada: color-mix(in srgb, var(--panel) 45%, var(--acento));
+  /* Fijo: las blancas son blancas también con el fondo «Noche». */
+  --t-etiqueta: #585a69;
+  --t-etiqueta-activa: var(--panel);
   position: relative;
   display: flex;
   height: var(--t-alto, 220px);
@@ -96,6 +97,230 @@
 .tecla:focus-visible {
   outline: 2px solid var(--acento-txt);
   outline-offset: -7px;
+}
+
+/* Piano de una octava: blancas marfil con el borde de adelante más oscuro y negras con brillo. Al tocar, la
+   tecla baja y toma el color de acento. Sin demora: el sonido y la tecla tienen que ir juntos. */
+.teclado--piano {
+  --t-blanca: #fdfaf3;
+  --t-canto: #ddd5c4;
+  --t-pulsada: color-mix(in srgb, var(--acento) 72%, #ffffff);
+  --t-negra-pulsada: color-mix(in srgb, var(--acento) 62%, #000000);
+}
+
+.teclado--piano .tecla {
+  transition:
+    background-color 0.12s ease,
+    transform 0.12s ease;
+}
+
+.teclado--piano .tecla--blanca,
+.teclado--piano .tecla--blanca:first-child {
+  border: 0 solid transparent;
+  border-width: 0 1px;
+  border-radius: 0 0 8px 8px;
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 -7px 0 var(--t-canto),
+    inset 0 9px 9px -6px rgba(0, 0, 0, 0.28);
+}
+
+.teclado--piano .tecla--negra {
+  border: 0;
+  border-radius: 0 0 5px 5px;
+  background: #1c1c1e;
+  box-shadow:
+    inset 0 -9px 0 #313135,
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset -1px 0 0 rgba(0, 0, 0, 0.6),
+    0 4px 5px rgba(0, 0, 0, 0.34);
+}
+
+.teclado--piano .tecla--pulsada {
+  transform: translateY(3px);
+  transition-duration: 0s;
+}
+
+.teclado--piano .tecla--blanca.tecla--pulsada {
+  background-color: var(--t-pulsada);
+  box-shadow:
+    inset 0 -4px 0 color-mix(in srgb, var(--t-canto) 60%, var(--acento)),
+    inset 0 12px 12px -6px rgba(0, 0, 0, 0.32);
+}
+
+.teclado--piano .tecla--negra.tecla--pulsada {
+  background: var(--t-negra-pulsada);
+  box-shadow:
+    inset 0 -5px 0 color-mix(in srgb, var(--t-negra-pulsada) 80%, #ffffff),
+    0 2px 3px rgba(0, 0, 0, 0.34);
+}
+
+/* La letra de la compu que toca cada tecla (y, si se elige, su nota). */
+.tecla-rotulo {
+  position: absolute;
+  inset: auto 0 20px;
+  color: #6a6458;
+  font: 600 0.9375rem/1.25 var(--texto);
+  text-align: center;
+  pointer-events: none;
+}
+
+.tecla-rotulo span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.tecla--negra .tecla-rotulo {
+  bottom: 18px;
+  color: #d3cec3;
+  font-size: 0.8125rem;
+}
+
+.tecla--negra .tecla-rotulo span {
+  font-size: 0.6875rem;
+}
+
+.tecla--pulsada .tecla-rotulo {
+  color: #17181a;
+}
+
+.teclado--tema .tecla-rotulo {
+  bottom: 10px;
+  color: var(--panel);
+  font-size: 0.8125rem;
+}
+
+.teclado--tema .tecla--negra .tecla-rotulo {
+  bottom: 8px;
+  color: var(--sobre-panel);
+  font-size: 0.6875rem;
+}
+
+/* --- Piano de una octava (solo en compu) ---------------------------------------------------------- */
+
+/* Tres partes: el texto, el piano y la nota que suena. El piano apoya en el borde de abajo. */
+.piano-pc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 37.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 56px);
+  padding: 0 clamp(28px, 3.4vw, 56px);
+  background: var(--panel);
+  color: var(--sobre-panel);
+}
+
+.piano-titulo {
+  font-family: var(--display);
+  font-weight: var(--display-peso);
+  font-size: calc(clamp(1.75rem, 2.5vw, 2.375rem) * var(--display-escala));
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.piano-ayuda {
+  max-width: var(--renglon);
+  margin-top: 14px;
+  color: var(--sobre-panel-suave);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.piano-mueble {
+  padding: 24px 0 28px;
+}
+
+/* El nombre en la tapa, donde los pianos llevan la marca. */
+.piano-marca {
+  margin-bottom: 18px;
+  color: var(--acento);
+  font-family: var(--display);
+  font-weight: var(--display-peso);
+  font-size: calc(1.4375rem * var(--display-escala));
+  line-height: 1;
+  text-align: center;
+}
+
+.piano-teclado {
+  --t-alto: clamp(200px, 17vw, 248px);
+}
+
+/* El paño de color que asoma sobre las teclas. */
+.piano-mueble .piano-teclado::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0 auto;
+  z-index: 3;
+  height: 5px;
+  background: var(--acento);
+}
+
+.piano-nota {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.piano-nota-nombre {
+  color: var(--acento);
+  font-family: var(--display);
+  font-weight: var(--display-peso);
+  font-size: calc(clamp(3.5rem, 5.6vw, 5rem) * var(--display-escala));
+  line-height: 1;
+}
+
+.piano-nota-letra {
+  color: var(--sobre-panel-suave);
+  font-size: 0.9375rem;
+}
+
+/* Bajo la foto del Teatro Vera: la foto se acorta para que entren las dos en la pantalla. */
+.banda-foto--con-piano img {
+  height: clamp(260px, calc(100svh - var(--cabecera) - 400px), 620px);
+  aspect-ratio: auto;
+  object-position: 50% 44%;
+}
+
+/* En la página Piano sigue a la franja de color del encabezado. */
+.piano-lugar {
+  background: var(--panel);
+}
+
+.piano-lugar .piano-pc,
+.piano-pc--pie {
+  max-width: calc(var(--ancho) + 2 * clamp(28px, 3.4vw, 56px));
+  margin: 0 auto;
+}
+
+.pie .piano-pc--pie {
+  max-width: var(--ancho);
+  margin-bottom: clamp(36px, 4vw, 56px);
+  padding: 0;
+}
+
+@media (max-width: 1240px) {
+  .piano-pc {
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, auto);
+    row-gap: 0;
+    padding-top: 28px;
+  }
+
+  .pie .piano-pc--pie {
+    padding-top: 0;
+  }
+
+  .piano-mueble {
+    grid-column: 1 / -1;
+    order: 1;
+    width: min(100%, 37.5rem);
+    margin-inline: auto;
+  }
+
+  .banda-foto--con-piano img {
+    height: clamp(240px, calc(100svh - var(--cabecera) - 520px), 520px);
+  }
 }
 
 /* Nombre escrito a lo largo de la tecla, de abajo hacia arriba. */
@@ -276,14 +501,26 @@
   border-radius: 0 0 2px 2px;
 }
 
-@media (min-width: 1200px) {
-  [data-menu='lados'] .cabecera-menu {
+/* Con el menú «a los lados», el nombre, el tecladito y las ocho secciones entran en una línea desde acá. */
+@media (min-width: 1360px) {
+  [data-menu='lados'][data-octava='octava'] .cabecera {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  [data-menu='lados'][data-octava='octava'] .cabecera-menu {
     display: flex;
     align-items: center;
     gap: 28px;
   }
 
-  [data-menu='lados'] .cabecera-octava {
+  [data-menu='lados'][data-octava='octava'] .cabecera-menu ul {
+    justify-content: flex-end;
+    gap: 4px 20px;
+  }
+
+  [data-menu='lados'][data-octava='octava'] .cabecera-octava {
     position: static;
     order: -1;
   }
@@ -316,14 +553,14 @@
   }
 }
 
-/* En las tarjetas del inicio: como el dibujo de línea, sobre blanco. */
+/* En las tarjetas del inicio: como el dibujo de línea, con el color de la paleta. */
 .frente-franja {
-  --franja-fondo: var(--tinta);
-  --franja-blanca: var(--blanco);
-  --franja-negra: var(--tinta);
+  --franja-fondo: var(--panel);
+  --franja-blanca: #ffffff;
+  --franja-negra: var(--panel);
   --franja-alto: 20px;
-  border-top: 2px solid var(--tinta);
-  border-left: 1px solid var(--tinta);
+  border-top: 2px solid var(--panel);
+  border-left: 1px solid var(--panel);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -347,6 +584,10 @@
 
 .pie--teclado {
   padding-top: 0;
+}
+
+.pie--octava {
+  padding-top: 24px;
 }
 
 .pie-teclado {
@@ -376,7 +617,7 @@
 /* --- Página del laboratorio ------------------------------------------------------------------------ */
 
 .lab-texto {
-  max-width: 68ch;
+  max-width: var(--renglon);
   margin: 0 auto 26px;
   color: var(--suave);
 }
@@ -422,8 +663,20 @@
   color: var(--blanco);
 }
 
+.lab-usar + .lab-usar {
+  margin-top: -24px;
+}
+
 .lab-teclado {
   --t-alto: clamp(150px, 24vw, 250px);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* El mueble del piano, para que las teclas marfil se recorten sobre el color. */
+.lab-mueble {
+  padding: 28px clamp(16px, 4vw, 40px) 32px;
+  background: var(--panel);
 }
 
 .lab-ultima {

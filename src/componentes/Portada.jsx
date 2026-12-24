@@ -16,14 +16,14 @@ function Redes() {
   );
 }
 
-// Tres portadas para elegir desde la botonera. Las tres usan el mismo retrato.
+// Cinco portadas para elegir desde la botonera. Cuatro usan el mismo retrato; la última, el Teatro Vera.
 
 // 1. Cartel (Lang Lang): retrato a la izquierda y un afiche tipográfico a la derecha.
 function Cartel() {
   const lineas = [
     { palabra: 'Pianista', detalle: 'Orquesta Sinfónica de Corrientes' },
     { palabra: 'Director', detalle: 'Capacitación Instrumental, Virasoro' },
-    { palabra: 'Compositor', detalle: 'Premio ANBA–FNA 2026' },
+    { palabra: 'Compositor', detalle: 'Premio ANBA–\u2060FNA 2026' },
   ];
   return (
     <section className="portada portada--cartel" aria-label="Portada">
@@ -81,7 +81,40 @@ function Retrato() {
   );
 }
 
+// 4. Enmarcada: sobre el fondo claro de la página, el nombre grande y el retrato en un marco vertical.
+function Marco() {
+  return (
+    <section className="portada portada--marco" aria-label="Portada">
+      <div className="marco-texto">
+        <p className="etiqueta">{artista.lugar}</p>
+        <h1 className="marco-nombre">{artista.nombre}</h1>
+        <p className="marco-roles">{artista.roles.join(' · ')}</p>
+        <Redes />
+      </div>
+      <div className="marco-foto">
+        <img src={fotos.retrato.src} alt={fotos.retrato.alt} fetchPriority="high" />
+      </div>
+    </section>
+  );
+}
+
+// 5. Escenario: el teatro como lo ve Esteban desde el piano, con el nombre abajo a la izquierda.
+function Escenario() {
+  return (
+    <section className="portada portada--escenario" aria-label="Portada">
+      <img className="portada-fondo" src={fotos.teatroVera.src} alt={fotos.teatroVera.alt} fetchPriority="high" />
+      <div className="escenario-texto">
+        <h1 className="escenario-nombre">{artista.nombre}</h1>
+        <p className="escenario-roles">{artista.roles.join(' · ')}</p>
+        <Redes />
+      </div>
+    </section>
+  );
+}
+
 export default function Portada({ variante }) {
+  if (variante === 'marco') return <Marco />;
+  if (variante === 'escenario') return <Escenario />;
   if (variante === 'tarjeta') return <Tarjeta />;
   if (variante === 'retrato') return <Retrato />;
   return <Cartel />;

@@ -6,7 +6,7 @@ import { biografia, direccion, fotos, videos } from '../data';
 export default function Direccion() {
   return (
     <>
-      <Encabezado etiqueta="Dirección" titulo="Al frente de la orquesta" bajada={direccion.intro} />
+      <Encabezado etiqueta="Dirección" titulo="Al frente de la orquesta" bajada={direccion.intro} foto={fotos.dirigiendo} posicion="50% 24%" />
 
       <section className="seccion" aria-labelledby="virasoro-titulo">
         <div className="contenedor">

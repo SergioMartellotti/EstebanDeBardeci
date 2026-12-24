@@ -1,6 +1,7 @@
 // Todos los textos, fechas, fotos y videos del sitio. Para cambiar algo del contenido, se toca acá.
 // Fuentes: nota del Fondo Nacional de las Artes (21/9/2026), musicaclasica.com.ar, Identidad Correntina
 // (12/7/2026), Apertura Musical (2019), el Instagram de Esteban y su canal GLOSA PIANO.
+// En «ANBA–\u2060FNA», \u2060 es un carácter invisible: evita que el nombre se corte en el guion al final de un renglón.
 
 const base = import.meta.env.BASE_URL;
 export const img = (ruta) => `${base}img/${ruta}`;
@@ -38,7 +39,7 @@ export const contacto = {
 };
 
 export const fotos = {
-  retrato: { src: img('retrato.jpg'), alt: 'Esteban de Bardeci sonríe frente al piano, con una partitura abierta detrás.' },
+  retrato: { src: img('retrato.webp'), alt: 'Esteban de Bardeci sonríe frente al piano, con una partitura abierta detrás.' },
   dirigiendo: {
     src: img('dirigiendo-beethoven.jpg'),
     alt: 'Esteban de Bardeci dirige a la Orquesta Sinfónica de Corrientes en la iglesia de La Merced, con el público detrás.',
@@ -74,7 +75,7 @@ export const fotosEstreno = [
 // --- El premio (cartel de la portada y página de Composición) ---------------------------------
 
 export const premio = {
-  titulo: 'Esteban de Bardeci ganó el Concurso de Composición ANBA–FNA 2026',
+  titulo: 'Esteban de Bardeci ganó el Concurso de Composición ANBA–\u2060FNA 2026',
   texto:
     'Su obra «Laurentino, la alquimia misteriosa», para coro mixto a cappella, fue elegida entre 28 obras por la Academia Nacional de Bellas Artes y el Fondo Nacional de las Artes. El Coro Nacional de Música Argentina la estrenó en Buenos Aires el 25 de noviembre de 2026, bajo la dirección de Emiliano Linares.',
   obra: 'Laurentino, la alquimia misteriosa',
@@ -106,7 +107,7 @@ export const actualidad = [
     ruta: 'composicion',
     etiqueta: 'Composición',
     titulo: '«Laurentino, la alquimia misteriosa»',
-    texto: 'Obra para coro mixto a cappella sobre la poesía de Juan L. Ortiz, ganadora del premio ANBA–FNA.',
+    texto: 'Obra para coro mixto a cappella sobre la poesía de Juan L. Ortiz, ganadora del premio ANBA–\u2060FNA.',
     foto: fotosEstreno[0],
     posicion: '50% 40%',
   },
@@ -115,17 +116,17 @@ export const actualidad = [
 // --- Biografía ------------------------------------------------------------------------------------
 
 export const biografia = {
-  destacado: 'Ganador del Concurso de Composición ANBA–FNA 2026 con «Laurentino, la alquimia misteriosa»',
+  destacado: 'Ganador del Concurso de Composición ANBA–\u2060FNA 2026 con «Laurentino, la alquimia misteriosa»',
   parrafos: [
     'Esteban de Bardeci es pianista, director de orquesta y compositor argentino. Vive en Corrientes, donde es pianista estable de la Orquesta Sinfónica de Corrientes y dirige la Orquesta de Capacitación Instrumental del Instituto Superior de Música Prof. Carmelo H. De Biasi, en Gobernador Virasoro.',
     'Empezó a estudiar piano con Rosa Irala en Formosa, siguió en el Instituto Superior de Artes Oscar Alberto Albertazzi y, ya en La Plata, con Elsa Carranza. Es licenciado en Música con orientación en Composición por la Universidad Nacional de La Plata, donde estudió con Francisco del Pino, y licenciado en Artes Musicales con orientación en Dirección Orquestal por la Universidad Nacional de las Artes. Se formó en dirección con Leandro Valiente, Luis Gorelik y Annunziata Tomaro, y tiene formación superior en piano y en música contemporánea.',
-    'En 2026 ganó el Concurso de Composición ANBA–FNA con «Laurentino, la alquimia misteriosa», una obra para coro mixto a cappella sobre la poesía de Juan L. Ortiz que estrenó el Coro Nacional de Música Argentina. Antes había recibido una mención en el Concurso Público Nacional de Composición de la Orquesta Sinfónica Nacional.',
+    'En 2026 ganó el Concurso de Composición ANBA–\u2060FNA con «Laurentino, la alquimia misteriosa», una obra para coro mixto a cappella sobre la poesía de Juan L. Ortiz que estrenó el Coro Nacional de Música Argentina. Antes había recibido una mención en el Concurso Público Nacional de Composición de la Orquesta Sinfónica Nacional.',
     'Desde 2017 trabaja en programas socioeducativos de orquestas infanto-juveniles, al frente de distintas agrupaciones. Fue pianista acompañante de la cátedra de canto del Conservatorio Alberto Williams de Chivilcoy y, antes de ser pianista estable de la Sinfónica de Corrientes, trabajó como pianista y maestro preparador en sus producciones. Como director se presentó con la Orquesta Sinfónica de Corrientes y con la Orquesta Sinfónica de la Fundación Cultural Patagonia, y tuvo a su cargo la zarzuela «Luisa Fernanda» con la compañía Litoral Lírica.',
     'Desde 2012 lleva adelante GLOSA PIANO, un canal de YouTube con casi cien mil suscriptores donde graba acompañamientos de piano para que cantantes líricos de todo el mundo puedan estudiar y cantar, y donde comparte conciertos y videos sobre ópera y grandes voces. Da clases de piano en Corrientes y de manera virtual.',
   ],
   resumen: [
     'Esteban de Bardeci es pianista, director de orquesta y compositor argentino. Vive en Corrientes, donde es pianista estable de la Orquesta Sinfónica de Corrientes y dirige la Orquesta de Capacitación Instrumental de Gobernador Virasoro.',
-    'Es licenciado en Composición por la Universidad Nacional de La Plata y en Dirección Orquestal por la Universidad Nacional de las Artes. En 2026 ganó el Concurso de Composición ANBA–FNA, y desde 2012 lleva adelante GLOSA PIANO, un canal con casi cien mil suscriptores.',
+    'Es licenciado en Composición por la Universidad Nacional de La Plata y en Dirección Orquestal por la Universidad Nacional de las Artes. En 2026 ganó el Concurso de Composición ANBA–\u2060FNA, y desde 2012 lleva adelante GLOSA PIANO, un canal con casi cien mil suscriptores.',
   ],
   cita: {
     texto: 'La música es una de las herramientas más fuertes para la inclusión social y para darle un futuro a los pibes.',
@@ -162,7 +163,7 @@ export const formacion = [
 ];
 
 export const reconocimientos = [
-  { izq: '2026', der: 'Premio del Concurso de Composición ANBA–FNA, por «Laurentino, la alquimia misteriosa»' },
+  { izq: '2026', der: 'Premio del Concurso de Composición ANBA–\u2060FNA, por «Laurentino, la alquimia misteriosa»' },
   { izq: 'Mención', der: 'Concurso Público Nacional de Composición de la Orquesta Sinfónica Nacional' },
 ];
 
@@ -189,7 +190,7 @@ export const conciertos = [
     hora: 'Jueves, 19 h',
     lugar: 'Auditorio de Radio Nacional, Maipú 555, Buenos Aires',
     programa: ['Esteban de Bardeci: «Laurentino, la alquimia misteriosa»'],
-    nota: 'Con la entrega de los reconocimientos del Concurso ANBA–FNA',
+    nota: 'Con la entrega de los reconocimientos del Concurso ANBA–\u2060FNA',
     rol: 'composicion',
   },
   {
@@ -199,7 +200,7 @@ export const conciertos = [
     hora: 'Miércoles, 19:30 h',
     lugar: 'Catedral Anglicana San Juan Bautista, 25 de Mayo 276, Buenos Aires',
     programa: ['Esteban de Bardeci: «Laurentino, la alquimia misteriosa» (estreno)'],
-    nota: 'Estreno de la obra ganadora del premio ANBA–FNA',
+    nota: 'Estreno de la obra ganadora del premio ANBA–\u2060FNA',
     rol: 'composicion',
   },
   {

@@ -2,11 +2,20 @@ import Encabezado, { Titulo } from '../componentes/Encabezado';
 import { Filas } from '../componentes/Programa';
 import { Videos } from '../componentes/Video';
 import { fotos, piano, videos } from '../data';
+import { useEleccion } from '../opciones';
+import PianoPc from '../piano/PianoPc';
 
 export default function Piano() {
+  const { opciones } = useEleccion();
   return (
     <>
-      <Encabezado etiqueta="Piano" titulo="Al piano" bajada={piano.intro} />
+      <Encabezado etiqueta="Piano" titulo="Al piano" bajada={piano.intro} foto={fotos.teatroVera} posicion="50% 45%" />
+
+      {(opciones.piano === 'pagina' || opciones.piano === 'ambos') && (
+        <div className="piano-lugar">
+          <PianoPc />
+        </div>
+      )}
 
       <section className="seccion" aria-labelledby="osc-titulo">
         <div className="contenedor dos-columnas">

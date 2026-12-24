@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { useEleccion } from '../opciones';
+import { useCompu } from './PianoPc';
 import Teclado from './Teclado';
 
 // Teclado de lado a lado arriba del pie. Entran tantas blancas como quepan de unos 40 px, centradas en el
 // do central; en un celular queda una octava y media, en una pantalla grande cinco o seis.
 export default function TecladoPie() {
+  const { opciones } = useEleccion();
+  const enCompu = useCompu();
   const caja = useRef(null);
   const [blancas, setBlancas] = useState(15);
 
@@ -21,8 +25,22 @@ export default function TecladoPie() {
 
   return (
     <div ref={caja} className="pie-teclado">
-      <Teclado desde={desde} blancas={blancas} variante="tema" enfocable={false} etiqueta="Teclado para tocar" />
-      <p className="pie-teclado-nota">Tocá: cada tecla suena. Con el dedo se puede deslizar.</p>
+      {/* Con la compu, las letras tocan la octava del do central. */}
+      <Teclado
+        desde={desde}
+        blancas={blancas}
+        variante="tema"
+        enfocable={false}
+        teclasPc={enCompu}
+        desdePc={60}
+        rotulos={opciones.rotulos}
+        etiqueta="Teclado para tocar"
+      />
+      <p className="pie-teclado-nota">
+        {enCompu
+          ? 'Tocá con el mouse, que también se puede deslizar, o con las letras marcadas.'
+          : 'Tocá: cada tecla suena. Con el dedo se puede deslizar.'}
+      </p>
     </div>
   );
 }

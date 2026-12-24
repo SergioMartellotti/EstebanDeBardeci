@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { artista, secciones } from '../data';
 import { useEleccion } from '../opciones';
 import FranjaTeclado from '../piano/FranjaTeclado';
@@ -15,6 +15,8 @@ export default function Cabecera({ actual, sobreFoto }) {
   const { opciones } = useEleccion();
   const [bajo, setBajo] = useState(false);
   const [abierto, setAbierto] = useState(false);
+  const boton = useRef(null);
+  const cerrar = () => setAbierto(false);
 
   useEffect(() => {
     const medir = () => setBajo(window.scrollY > 40);
@@ -28,10 +30,24 @@ export default function Cabecera({ actual, sobreFoto }) {
 
   useEffect(() => {
     document.body.classList.toggle('sin-scroll', abierto);
+    // Con el menú abierto en el celular, lo de atrás no se enfoca con Tab ni lo leen los lectores de pantalla.
+    document.querySelectorAll('main, .pie').forEach((e) => {
+      e.inert = abierto;
+    });
     if (!abierto) return undefined;
-    const cerrar = (e) => e.key === 'Escape' && setAbierto(false);
-    window.addEventListener('keydown', cerrar);
-    return () => window.removeEventListener('keydown', cerrar);
+    const tecla = (e) => {
+      if (e.key !== 'Escape') return;
+      cerrar();
+      boton.current?.focus();
+    };
+    // Al girar el teléfono puede aparecer el menú de compu: sin cerrar este, la página quedaría trabada.
+    const ancha = window.matchMedia('(min-width: 901px)');
+    window.addEventListener('keydown', tecla);
+    ancha.addEventListener('change', cerrar);
+    return () => {
+      window.removeEventListener('keydown', tecla);
+      ancha.removeEventListener('change', cerrar);
+    };
   }, [abierto]);
 
   return (
@@ -46,10 +62,11 @@ export default function Cabecera({ actual, sobreFoto }) {
       >
         Ir al contenido
       </a>
-      <a className="cabecera-nombre" href={enlace()}>
+      <a className="cabecera-nombre" href={enlace()} onClick={cerrar}>
         {artista.nombre}
       </a>
       <button
+        ref={boton}
         type="button"
         className="cabecera-boton"
         aria-expanded={abierto}
@@ -65,7 +82,10 @@ export default function Cabecera({ actual, sobreFoto }) {
               <a
                 href={enlace(s.id)}
                 aria-current={actual === s.id ? 'page' : undefined}
-                onClick={opciones.notas === 'escala' ? () => tocar(ESCALA[i] ?? 72, 0.6) : undefined}
+                onClick={() => {
+                  cerrar();
+                  if (opciones.notas === 'escala') tocar(ESCALA[i] ?? 72, 0.6);
+                }}
               >
                 {s.nombre}
               </a>
@@ -75,7 +95,7 @@ export default function Cabecera({ actual, sobreFoto }) {
         {/* Tecladito de una octava (experimental), para hacer sonar deslizando. */}
         {opciones.octava === 'octava' && (
           <div className="cabecera-octava">
-            <Teclado desde={60} blancas={8} variante="tema" enfocable={false} etiqueta="Tecladito de una octava" />
+            <Teclado desde={60} blancas={8} variante="tema" enfocable={false} teclasPc etiqueta="Tecladito de una octava" />
           </div>
         )}
       </nav>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Encabezado from '../componentes/Encabezado';
 import { Icono } from '../componentes/Iconos';
-import { artista, contacto, redes } from '../data';
+import { artista, contacto, fotos, redes } from '../data';
 
 const motivos = [
   { id: 'conciertos', nombre: 'Conciertos y contrataciones' },
@@ -33,6 +33,8 @@ export default function Contacto({ motivo }) {
         etiqueta="Contacto"
         titulo="Escribile a Esteban"
         bajada="Para conciertos, clases, encargos de composición o consultas sobre el canal."
+        foto={fotos.retrato}
+        posicion="50% 28%"
       />
 
       <section className="seccion" aria-label="Formulario y redes">

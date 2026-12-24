@@ -5,7 +5,7 @@ import { enlace } from '../ruta';
 export default function Clases() {
   return (
     <>
-      <Encabezado etiqueta="Clases" titulo="Clases de piano" bajada={clases.intro}>
+      <Encabezado etiqueta="Clases" titulo="Clases de piano" bajada={clases.intro} foto={fotos.teatroVera} posicion="50% 78%">
         <div className="botones">
           <a className="boton boton--claro" href={enlace('contacto/clases')}>
             Consultar por clases
