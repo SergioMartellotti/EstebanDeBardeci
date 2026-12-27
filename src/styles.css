@@ -1262,7 +1262,7 @@ button {
 }
 
 /* Foto grande entre secciones, dentro del ancho de la página (las fotos son de celular y verticales:
-   a todo el ancho se estiraban y se veía solo el techo del teatro). */
+   a todo el ancho se estiraban). */
 .banda-foto {
   width: min(calc(100% - 2 * var(--pad)), var(--ancho));
   margin: var(--aire) auto 0;
@@ -1278,10 +1278,6 @@ button {
 
 .banda-foto--aislada {
   margin-bottom: var(--aire);
-}
-
-.banda-foto--teatro img {
-  object-position: 50% 60%;
 }
 
 .banda-foto--coro img {
@@ -3306,11 +3302,10 @@ figcaption {
   }
 }
 
-/* En el celular, para que el inicio no quede tan largo, se ocultan dos fotos del inicio:
-   la de la biografía breve (Esteban dirigiendo) y la del Teatro Vera desde el piano. */
+/* En el celular, para que el inicio no quede tan largo, se oculta la foto de la biografía breve
+   (Esteban dirigiendo). */
 @media (max-width: 640px) {
-  .bio-breve-foto--dirigiendo,
-  .banda-foto--teatro {
+  .bio-breve-foto--dirigiendo {
     display: none;
   }
 }
@@ -3496,6 +3491,7 @@ figcaption {
     .bio-foto-marco::before,
     .video-marco,
     .premio,
+    .piano-pc--inicio,
     .modalidades li
   ) {
   border-radius: 16px;

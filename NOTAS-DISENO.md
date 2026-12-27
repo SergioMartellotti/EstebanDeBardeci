@@ -32,7 +32,7 @@ Es lo que ve cualquiera al entrar. Desde ahí se puede probar todo con la botone
 - **Videos:** de a dos.
 - **Fotos:** color.
 - **Menú:** centrado, liso, sin tecladito.
-- **Piano para tocar:** en el inicio, debajo de la foto del Teatro Vera, solo en compu (ver «Piano de una octava»).
+- **Piano para tocar:** en el inicio, entre la agenda y Glosa Piano, solo en compu (ver «Piano de una octava»).
 - **Del laboratorio de piano:** el ícono de la pestaña con teclas y el menú con notas (cada sección suena como una nota de la escala). Las tarjetas del inicio van lisas y el pie, sin teclado.
 
 Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inicial» vuelve a esta elección. Al cambiar el diseño de entrada se cambió también la clave donde cada navegador guarda lo que probó (hoy `edb-opciones-3`): así lo que alguien había elegido antes se descarta y entra con el diseño nuevo. El ícono de `public/favicon.svg` y el `theme-color` de `index.html` son los de Esteros con teclas, para que se vean bien antes de que cargue la página.
@@ -56,11 +56,11 @@ Sergio probó un rediseño entero en la rama `rediseno` (taste-skill: papel y br
    3. «Hoy»: los tres frentes (piano, dirección y composición);
    4. una biografía breve;
    5. los últimos conciertos, en versión breve: tres fechas con día, título y lugar (el detalle está en Agenda);
-   6. la foto del Teatro Vera desde el piano y, en compu, el piano para tocar;
+   6. en compu, el piano para tocar, solo en un recuadro (en el celular y en tabletas, de la agenda se pasa a Glosa Piano);
    7. GLOSA PIANO: el texto y los botones (suscribirse y ver más videos) a la izquierda; a la derecha un video con el título adentro del cuadro y las cuatro cifras de a dos;
    8. el aviso de clases.
 
-   En el celular (hasta 640 px) se ocultan la foto de la biografía breve (Esteban dirigiendo) y la del Teatro Vera, para que el inicio no quede tan largo (pedido del 2026-12-20).
+   En el celular (hasta 640 px) se oculta la foto de la biografía breve (Esteban dirigiendo), para que el inicio no quede tan largo (pedido del 2026-12-20).
 2. **Biografía:**
    - el texto completo con el retrato fijo al costado;
    - una foto del Coro Nacional en el estreno;
@@ -120,7 +120,7 @@ Todo el contenido está en `src/data.js`. Para sumar un concierto se agrega un o
 Pedido del 2026-12-22: un piano que se toque con el teclado de la compu, que no esté en el celular y que sea de una sola octava, porque las letras no alcanzan para más. Es `src/piano/PianoPc.jsx`:
 
 - **Teclas:** de do 4 a do 5. A S D F G H J K son las blancas y W E T Y U, las negras; cada una lleva su letra escrita. También suena con el mouse.
-- **Dónde:** pegado a la foto del Teatro Vera, que está sacada desde el atril del piano: el teclado sigue donde termina la foto. La foto se acorta según el alto de la pantalla para que entren las dos juntas.
+- **Dónde:** en el inicio, entre la agenda y Glosa Piano, en un recuadro del ancho del contenido. Hasta el 2026-12-26 iba pegado a la foto grande del Teatro Vera; Sergio pidió sacarla y dejar solo el piano. Esa foto sigue en la tarjeta «Piano» del inicio, en las páginas Piano y Clases y en la portada «Escenario».
 - **Cuándo aparece:** desde 901 px de ancho y con mouse (`useCompu`). En celulares y tabletas no se carga.
 - **Cuándo suena:** solo si el teclado está a la vista. Si hay más de uno, suena el último que entró en pantalla. Escribiendo en un formulario no suena.
 - **Aspecto:** el color de la paleta, teclas marfil, el nombre en la tapa como la marca de un piano, el paño en el color de acento y, al costado, la última nota tocada.
@@ -192,7 +192,6 @@ Repaso de toda la web en compu, tableta y celular. Lo que quedó como regla:
 - **Menú del celular:** se cierra al tocar la página en la que ya se está, con Escape y al girar la pantalla.
 - **Largo de renglón:** unas 75 letras como mucho (`--renglon`). En tabletas llegaba a 123.
 - **Cifras de Glosa Piano:** el tamaño sale del ancho de su columna, para que «96,8 mil» no se parta en dos con ninguna letra ni tamaño.
-- **Videos más anchos que el resto:** solo desde 1500 px. Con menos, la diferencia era de 20 px y parecía un error.
 - **Contacto:** los campos tienen un borde más oscuro que las líneas del resto y un contorno de color al escribir.
 - **Teclado:** se puede recorrer toda la web y la botonera con Tab, y lo que tiene el foco siempre se ve.
 - **Franja clara debajo del menú:** en pantallas al 125 % se colaba una línea. El contenido arranca 2 px más arriba para taparla.

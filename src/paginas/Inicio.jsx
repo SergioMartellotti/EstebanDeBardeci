@@ -7,13 +7,11 @@ import Video from '../componentes/Video';
 import { actualidad, biografia, conciertos, fotos, glosa, videos } from '../data';
 import { useEleccion } from '../opciones';
 import FranjaTeclado from '../piano/FranjaTeclado';
-import PianoPc, { useCompu } from '../piano/PianoPc';
+import PianoPc from '../piano/PianoPc';
 import { enlace } from '../ruta';
 
 export default function Inicio({ portada }) {
   const { opciones } = useEleccion();
-  const enCompu = useCompu();
-  const conPiano = enCompu && (opciones.piano === 'inicio' || opciones.piano === 'ambos');
   return (
     <>
       <Portada variante={portada} />
@@ -81,13 +79,8 @@ export default function Inicio({ portada }) {
         </div>
       </section>
 
-      {/* Foto grande entre secciones, como en la web de Igor Levit. Está sacada desde el atril del piano: en la
-          compu, debajo va el teclado, como si uno estuviera sentado ahí. */}
-      <figure className={`banda-foto banda-foto--teatro${conPiano ? ' banda-foto--con-piano' : ''}`}>
-        <img src={fotos.teatroVera.src} alt={fotos.teatroVera.alt} loading="lazy" />
-        {conPiano && <PianoPc />}
-        <figcaption>Teatro Oficial Juan de Vera, desde el atril del piano.</figcaption>
-      </figure>
+      {/* El piano para tocar, solo en compu: en el celular y en tabletas acá no va nada. */}
+      {(opciones.piano === 'inicio' || opciones.piano === 'ambos') && <PianoPc className="piano-pc--inicio" />}
 
       {/* El canal, como en el rediseño: el texto y los botones de un lado; del otro, un video con el título
           adentro del cuadro y las cifras debajo, de a dos. */}

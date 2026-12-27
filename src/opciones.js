@@ -287,9 +287,9 @@ export const grupos = [
     fijo: true,
     soloCompu: true,
     ver: paginaDelPiano,
-    donde: '.banda-foto--teatro',
+    donde: 'main .piano-pc',
     opciones: [
-      { id: 'inicio', nombre: 'En el inicio', nota: 'Debajo de la foto del Teatro Vera. Se toca con las letras del teclado' },
+      { id: 'inicio', nombre: 'En el inicio', nota: 'Entre la agenda y Glosa Piano. Se toca con las letras del teclado' },
       { id: 'pagina', nombre: 'En Piano', nota: 'Al comienzo de la página Piano' },
       { id: 'ambos', nombre: 'En los dos', nota: 'En el inicio y en la página Piano' },
       { id: 'sin', nombre: 'Sin piano', nota: 'No aparece' },
@@ -302,7 +302,7 @@ export const grupos = [
     fijo: true,
     soloCompu: true,
     ver: paginaDelPiano,
-    donde: '.banda-foto--teatro',
+    donde: '.piano-pc',
     opciones: [
       { id: 'letras', nombre: 'Letras', nota: 'La letra de la compu que toca cada tecla' },
       { id: 'notas', nombre: 'Letras y notas', nota: 'La letra y, debajo, el nombre de la nota' },

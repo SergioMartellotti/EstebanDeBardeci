@@ -276,11 +276,12 @@
   font-size: 0.9375rem;
 }
 
-/* Bajo la foto del Teatro Vera: la foto se acorta para que entren las dos en la pantalla. */
-.banda-foto--con-piano img {
-  height: clamp(260px, calc(100svh - var(--cabecera) - 400px), 620px);
-  aspect-ratio: auto;
-  object-position: 50% 44%;
+/* En el inicio va solo, entre la agenda y Glosa Piano, del ancho del contenido. Como es un recuadro suelto,
+   lleva más aire arriba y abajo que en la página Piano. */
+.piano-pc--inicio {
+  width: min(calc(100% - 2 * var(--pad)), var(--ancho));
+  margin: var(--aire) auto 0;
+  padding-block: 20px;
 }
 
 /* En la página Piano sigue a la franja de color del encabezado. */
@@ -307,6 +308,10 @@
     padding-top: 28px;
   }
 
+  .piano-pc--inicio {
+    padding-top: 40px;
+  }
+
   .pie .piano-pc--pie {
     padding-top: 0;
   }
@@ -316,10 +321,6 @@
     order: 1;
     width: min(100%, 37.5rem);
     margin-inline: auto;
-  }
-
-  .banda-foto--con-piano img {
-    height: clamp(240px, calc(100svh - var(--cabecera) - 520px), 520px);
   }
 }
 

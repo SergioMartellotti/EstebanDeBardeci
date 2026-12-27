@@ -11,6 +11,7 @@ import { useLayoutEffect } from 'react';
 const TEXTOS = [
   '.premio',
   '.piano-lugar',
+  '.piano-pc--inicio',
   '.aviso-clases-dentro',
   '.formulario',
   '.contacto-redes',
