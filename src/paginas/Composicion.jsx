@@ -12,6 +12,7 @@ export default function Composicion() {
         titulo={`«${premio.obra}»`}
         bajada={premio.texto}
         foto={fotosEstreno[1]}
+        alLado
       />
 
       <section className="seccion" aria-labelledby="obra-titulo">
@@ -31,9 +32,10 @@ export default function Composicion() {
         </div>
       </section>
 
+      {/* Como en el rediseño: el título a la izquierda y las dos fechas a la derecha, con todo el detalle. */}
       <section className="seccion seccion--gris" aria-labelledby="estreno-titulo">
-        <div className="contenedor contenedor--angosto">
-          <Titulo etiqueta="Coro Nacional de Música Argentina" id="estreno-titulo" className="titulo--centrado">
+        <div className="contenedor estreno">
+          <Titulo etiqueta="Coro Nacional de Música Argentina" id="estreno-titulo">
             Estreno
           </Titulo>
           <div className="programa">

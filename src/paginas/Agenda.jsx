@@ -26,7 +26,7 @@ export default function Agenda() {
         posicion="50% 62%"
       />
 
-      <section className="seccion seccion--gris" aria-labelledby="proximos-titulo">
+      <section className="seccion seccion--gris agenda" aria-labelledby="proximos-titulo">
         <div className="contenedor contenedor--angosto">
           <h2 id="proximos-titulo" className="programa-anio">
             Próximos

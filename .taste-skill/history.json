@@ -1,0 +1,40 @@
+{
+ "palettes": [
+  "card-pastels",
+  "paper-grey-brass"
+ ],
+ "types": [
+  "work-sans",
+  "schibsted"
+ ],
+ "dealt": [
+  "work-sans",
+  "source-serif",
+  "hanken",
+  "literata",
+  "schibsted",
+  "newsreader"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-23T02:06:05.346Z",
+   "seed": "22a14e88"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-23T02:06:05.346Z",
+   "seed": "22a14e88"
+  },
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-26T13:33:49.354Z",
+   "seed": "a8f84d6f"
+  },
+  {
+   "id": "picture-develops",
+   "at": "2026-12-26T13:33:49.354Z",
+   "seed": "a8f84d6f"
+  }
+ ]
+}

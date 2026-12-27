@@ -27,15 +27,26 @@ Es lo que ve cualquiera al entrar. Desde ahí se puede probar todo con la botone
 
 - **Portada:** Retrato (foto entera con el nombre encima).
 - **Colores:** Esteros, verde monte `#173328` y verde agua `#a9d6bb`.
-- **Letras:** Playfair Display en los títulos y Jost en el texto.
-- **Agenda:** Lista.
+- **Letras:** Schibsted Grotesk en los títulos y en el texto (desde el 2026-12-26; antes, Playfair Display y Jost).
+- **Agenda:** Detalle.
 - **Videos:** de a dos.
 - **Fotos:** color.
 - **Menú:** centrado, liso, sin tecladito.
 - **Piano para tocar:** en el inicio, debajo de la foto del Teatro Vera, solo en compu (ver «Piano de una octava»).
 - **Del laboratorio de piano:** el ícono de la pestaña con teclas y el menú con notas (cada sección suena como una nota de la escala). Las tarjetas del inicio van lisas y el pie, sin teclado.
 
-Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inicial» vuelve a esta elección. Al cambiar el diseño de entrada se cambió también la clave donde cada navegador guarda lo que probó (`edb-opciones-2`): así lo que alguien había elegido antes se descarta y entra con el diseño nuevo. El ícono de `public/favicon.svg` y el `theme-color` de `index.html` son los de Esteros con teclas, para que se vean bien antes de que cargue la página.
+Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inicial» vuelve a esta elección. Al cambiar el diseño de entrada se cambió también la clave donde cada navegador guarda lo que probó (hoy `edb-opciones-3`): así lo que alguien había elegido antes se descarta y entra con el diseño nuevo. El ícono de `public/favicon.svg` y el `theme-color` de `index.html` son los de Esteros con teclas, para que se vean bien antes de que cargue la página.
+
+## Lo que se tomó del rediseño (2026-12-26)
+
+Sergio probó un rediseño entero en la rama `rediseno` (taste-skill: papel y bronce, Schibsted, portada cine; está commiteado ahí y no se publica). De ese rediseño eligió algunas piezas y pidió pasarlas a `main`, dentro del diseño de siempre:
+
+- **Glosa Piano en el inicio:** la disposición del rediseño, en dos mitades. El video del canal (`videos.piano[2]`) va con el título adentro del cuadro (`<Video rotulo />`) y las cifras de a dos (`cifras--dos`).
+- **Pie:** las secciones en dos columnas (`pie-lista--doble`). El resto del pie sigue igual.
+- **Videos (Piano, Dirección y también Glosa Piano):** las medidas del rediseño. Van dentro del ancho del contenido, sin agrandarse a 1600 px en monitores grandes. Los cortos llegan a 360 px y, si los comunes quedan impares, el primero va a todo el ancho. Los espacios son de 64, 48 y 24 px. En 1920 px los comunes miden 608 px, contra 628 en el rediseño, porque el contenido de `main` es 40 px más angosto (1240 contra 1280). No se igualó para no desalinearlos de la cabecera.
+- **Composición:** la foto del estreno (`fotosEstreno[1]`) a la derecha del título (`Encabezado` con `alLado`), sobre la franja de color. Con «Con foto» en la botonera, va detrás como en las demás páginas. El estreno va con el título a la izquierda y las fechas a la derecha.
+- **Agenda:** el formato de «Próximos» del rediseño es una opción nueva, «Detalle», y es la de entrada. Muestra el día y el mes en un renglón, la hora debajo, y a la derecha el título, el elenco, el lugar, las obras y la nota resaltada. Va a todo el ancho del contenido. Las otras formas de la botonera siguen.
+- **Schibsted Grotesk:** la de entrada en títulos y en texto. También se puede elegir en la botonera, en los dos grupos de letras.
 
 ## Páginas (rutas con `#/`)
 
@@ -46,7 +57,7 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
    4. una biografía breve;
    5. los últimos conciertos, en versión breve: tres fechas con día, título y lugar (el detalle está en Agenda);
    6. la foto del Teatro Vera desde el piano y, en compu, el piano para tocar;
-   7. GLOSA PIANO, con cifras y dos videos;
+   7. GLOSA PIANO: el texto y los botones (suscribirse y ver más videos) a la izquierda; a la derecha un video con el título adentro del cuadro y las cuatro cifras de a dos;
    8. el aviso de clases.
 
    En el celular (hasta 640 px) se ocultan la foto de la biografía breve (Esteban dirigiendo) y la del Teatro Vera, para que el inicio no quede tan largo (pedido del 2026-12-20).
@@ -66,7 +77,7 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
    - videos.
 5. **Composición:** «Laurentino, la alquimia misteriosa»:
    - sobre la obra y la cita del jurado;
-   - el programa del estreno;
+   - el estreno: el título a la izquierda y las dos fechas a la derecha, con todo el detalle;
    - la galería del 26 de noviembre.
 
    Los datos del concurso y el enlace al anuncio oficial se sacaron a pedido del cliente. Cuando Esteban mande su catálogo, va acá una lista de obras.
@@ -80,7 +91,7 @@ Está en `src/opciones.js` (`inicial`). La botonera sigue a la vista y «Lo inic
    - los conciertos pasados, agrupados por año.
 9. **Contacto:** el formulario y las redes.
 
-**Pie:** en compu, el nombre y dos columnas (secciones y redes). Cuando pasa a una sola columna (hasta 900 px), los enlaces van de a dos por renglón para que no quede tan largo.
+**Pie:** en compu, el nombre, las ocho secciones en dos columnas y las redes. Cuando pasa a una sola columna (hasta 900 px), los enlaces van de a dos por renglón para que no quede tan largo.
 
 **Animaciones al recorrer la web** (`src/revelar.js` y «Aparecer al llegar» al final de `styles.css`). Cada bloque aparece una sola vez, cuando llega a la pantalla:
 
@@ -145,9 +156,9 @@ Los grupos que se notan en una página puntual tienen un enlace «Ver» que llev
   - Cielo: azul `#123a6b` y celeste `#b7dcf5`;
   - Carnaval: magenta oscuro `#46103a` y amarillo `#f4cb66`.
 - **Fondo de las páginas:** blanco (inicial), crema o noche (todo oscuro, sale del color de la paleta). Las diez paletas pasan el contraste AA (texto chico, 4,5:1) en los tres fondos.
-- **Letra de los títulos:** Playfair Display (inicial), Instrument Serif, Cormorant Garamond, Bodoni Moda, Libre Caslon Display, Marcellus, Gloock, Inter Tight o Antonio. Cada una tiene una escala para compensar su ancho (`--letra-escala`), y en el cartel de la portada «COMPOSITOR» se achica si no entra (`--cartel-em`).
+- **Letra de los títulos:** Schibsted Grotesk (inicial), Playfair Display, Instrument Serif, Cormorant Garamond, Bodoni Moda, Libre Caslon Display, Marcellus, Gloock, Inter Tight o Antonio. Cada una tiene una escala para compensar su ancho (`--letra-escala`), y en el cartel de la portada «COMPOSITOR» se achica si no entra (`--cartel-em`).
 - **Tamaño de los títulos:** chicos, medianos (inicial) o grandes.
-- **Letra del texto:** Jost (inicial), Hanken Grotesk, Source Serif, Nunito Sans, Libre Franklin o EB Garamond.
+- **Letra del texto:** Schibsted Grotesk (inicial), Jost, Hanken Grotesk, Source Serif, Nunito Sans, Libre Franklin o EB Garamond.
 
 **Inicio y menú**
 
@@ -158,7 +169,7 @@ Los grupos que se notan en una página puntual tienen un enlace «Ver» que llev
 **Páginas**
 
 - **Comienzo de cada página:** franja de color (inicial), con foto o claro.
-- **Agenda** (en la página Agenda y en el estreno de Composición; el inicio tiene siempre la versión breve): lista (inicial), calendario, tarjetas, cartelera (franjas de color con el día grande) o línea de tiempo.
+- **Agenda** (en la página Agenda y en el estreno de Composición; el inicio tiene siempre la versión breve): detalle (inicial, la del rediseño), lista, calendario, tarjetas, cartelera (franjas de color con el día grande) o línea de tiempo.
 - **Videos:** de a dos (inicial), uno por fila, destacado (el primero grande), cinta (se desliza hacia el costado) o teclado. Ningún video pasa del alto de la pantalla.
 - **Fotos:** color (inicial), blanco y negro, cálidas o en los colores de la paleta (`FiltroDuotono.jsx`).
 - **Forma de las fotos:** rectas (inicial), suaves, en arco o con marco.
@@ -210,8 +221,8 @@ Para quedarse con una idea y borrar las demás: sacar sus grupos de `src/opcione
 
 ## Tipos
 
-- **Playfair Display:** títulos (de entrada).
-- **Jost:** el texto, las etiquetas y el menú (de entrada).
+- **Schibsted Grotesk:** títulos, texto, etiquetas y menú (de entrada desde el 2026-12-26).
+- **Playfair Display y Jost:** la de entrada anterior; quedan en la botonera.
 - **Las demás opciones de la botonera:** Instrument Serif, Cormorant Garamond, Bodoni Moda, Libre Caslon Display, Marcellus, Gloock, Inter Tight y Antonio en los títulos; Hanken Grotesk, Source Serif, Nunito Sans, Libre Franklin y EB Garamond en el texto. El navegador las descarga solo si alguien las elige.
 
 Todas van por fontsource, sin depender de Google Fonts.

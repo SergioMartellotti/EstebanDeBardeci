@@ -19,14 +19,14 @@
   --acento-txt: #93465b;
   --caja: #8f4458;
 
-  --display: 'Instrument Serif', 'Times New Roman', serif;
+  --display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --display-peso: 400;
   /* Cada letra compensa su ancho (--letra-escala) y la botonera elige el tamaño (--titulos-escala). */
   --letra-escala: 1;
   --titulos-escala: 1;
   --display-escala: calc(var(--letra-escala) * var(--titulos-escala));
   --cartel-em: 5;
-  --texto: 'Hanken Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --texto: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
 
   --ancho: 1240px;
   --pad: clamp(20px, 5vw, 72px);
@@ -168,6 +168,14 @@
   --cartel-em: 6.85;
 }
 
+/* Schibsted Grotesk, la del rediseño (la de entrada desde diciembre de 2026). */
+[data-titulos='schibsted'] {
+  --display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --display-peso: 400;
+  --letra-escala: 0.84;
+  --cartel-em: 6.5;
+}
+
 [data-titulos='playfair'] {
   --display: 'Playfair Display Variable', Georgia, serif;
   --display-peso: 400;
@@ -220,6 +228,10 @@
 }
 
 /* Letra del texto corrido. */
+[data-texto='schibsted'] {
+  --texto: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+}
+
 [data-texto='jost'] {
   --texto: 'Jost Variable', 'Segoe UI', system-ui, sans-serif;
 }
@@ -1046,6 +1058,77 @@ button {
   line-height: 1.7;
 }
 
+/* Composición: la foto del estreno a la derecha del título, dentro del ancho del contenido (como en el
+   rediseño). El título se achica para entrar en su mitad. En pantallas angostas, la foto va debajo. */
+.encabezado--al-lado {
+  display: grid;
+  grid-template-columns: minmax(var(--pad), 1fr) minmax(0, calc(var(--ancho) / 2)) minmax(0, calc(var(--ancho) / 2)) minmax(var(--pad), 1fr);
+  column-gap: 0;
+  align-items: center;
+  padding-inline: 0;
+  text-align: left;
+}
+
+.encabezado--al-lado .encabezado-texto {
+  grid-column: 2;
+  max-width: none;
+  margin: 0;
+  padding-right: clamp(24px, 4vw, 64px);
+}
+
+.encabezado--al-lado .encabezado-titulo {
+  font-size: calc(clamp(2.5rem, 4.4vw, 4.25rem) * var(--display-escala));
+  line-height: 1.02;
+}
+
+.encabezado--al-lado .encabezado-bajada {
+  margin-inline: 0;
+}
+
+.encabezado-lado {
+  grid-column: 3;
+  margin: 0;
+  aspect-ratio: 9 / 8;
+  overflow: hidden;
+}
+
+.encabezado-lado img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 899px) {
+  .encabezado--al-lado {
+    grid-template-columns: var(--pad) minmax(0, 1fr) var(--pad);
+    row-gap: 40px;
+  }
+
+  .encabezado--al-lado .encabezado-texto,
+  .encabezado-lado {
+    grid-column: 2;
+    padding-right: 0;
+  }
+
+  .encabezado-lado {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Composición: el estreno con el título a la izquierda y las fechas a la derecha. */
+.estreno {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+@media (max-width: 899px) {
+  .estreno {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Inicio: los tres frentes */
 .frentes {
   display: grid;
@@ -1378,6 +1461,123 @@ button {
   font: 600 0.6875rem/1.45 var(--texto);
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* Agenda «Detalle» (la de entrada, tomada del rediseño): a todo el ancho del contenido, el día y el mes en un
+   renglón, la hora debajo; a la derecha el título, el elenco, el lugar, las obras y la nota resaltada. */
+[data-agenda='detalle'] .agenda .contenedor--angosto {
+  max-width: var(--ancho);
+}
+
+[data-agenda='detalle'] .programa-anio {
+  margin-bottom: 24px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--tinta);
+  font-family: var(--display);
+  font-weight: var(--display-peso);
+  font-size: calc(clamp(1.375rem, 0.55vw + 1.25rem, 1.75rem) * var(--display-escala));
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+[data-agenda='detalle'] .programa-grupo {
+  margin-top: 64px;
+}
+
+[data-agenda='detalle'] .programa-vacio {
+  max-width: 46ch;
+  margin-bottom: 32px;
+  font-family: var(--texto);
+  font-size: clamp(1.125rem, 0.28vw + 1rem, 1.25rem);
+  line-height: 1.55;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) > .concierto {
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 8px clamp(20px, 2.5vw, 32px);
+  padding: 24px 0;
+}
+
+[data-agenda='detalle'] .programa-anio + .programa:not(.programa--breve) > .concierto:first-child {
+  padding-top: 24px;
+  border-top: 1px solid var(--linea);
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-cuando {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-self: start;
+  gap: 2px 8px;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-numero {
+  font-size: calc(clamp(1.375rem, 0.55vw + 1.25rem, 1.75rem) * var(--display-escala));
+  line-height: 1;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-mes {
+  margin-top: 0;
+  color: var(--tinta);
+  font: 500 0.9375rem/1.3 var(--texto);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-hora {
+  flex-basis: 100%;
+  margin-top: 0;
+  font-size: 0.875rem;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-cuerpo {
+  display: grid;
+  gap: 8px;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-titulo {
+  font-size: calc(clamp(1.1875rem, 0.47vw + 1.08rem, 1.5rem) * var(--display-escala));
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) :is(.concierto-elenco, .concierto-lugar, .concierto-obra) {
+  margin-top: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-elenco {
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-lugar {
+  color: var(--suave);
+  font-weight: 400;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-obra {
+  color: var(--suave);
+  font-family: var(--texto);
+  font-style: normal;
+}
+
+[data-agenda='detalle'] .programa:not(.programa--breve) .concierto-nota {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--acento) 45%, transparent);
+  color: var(--tinta);
+  font: 500 0.8125rem/1.45 var(--texto);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 639px) {
+  [data-agenda='detalle'] .programa:not(.programa--breve) > .concierto {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Agenda «Tarjetas»: dos columnas de tarjetas blancas sobre el gris, con la fecha arriba. */
@@ -1721,6 +1921,46 @@ figcaption {
   line-height: 1.7;
 }
 
+/* El canal en el inicio, como en el rediseño: dos mitades, el texto con los botones y el video con las
+   cifras de a dos debajo. En pantallas angostas, una debajo de la otra. */
+.glosa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.glosa-columna .titulo {
+  margin-bottom: 20px;
+}
+
+.glosa-columna .glosa-texto {
+  max-width: 54ch;
+}
+
+.glosa-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.glosa-lado {
+  display: grid;
+  gap: 32px;
+  min-width: 0;
+}
+
+.glosa-lado .cifras {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .glosa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .cifras {
   --hueco: calc(25cqi - 45px); /* lo que le queda a cada número adentro de su columna */
   container-type: inline-size;
@@ -1796,6 +2036,28 @@ figcaption {
   text-transform: uppercase;
 }
 
+/* De a dos (el canal en el inicio): dos filas de dos, con una línea arriba de cada fila. */
+.cifras--dos {
+  --hueco: calc(50cqi - 45px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cifras--dos li:nth-child(odd) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.cifras--dos li:nth-child(n + 3) {
+  border-top: 1px solid var(--linea);
+}
+
+.cifras--dos .cifra-numero {
+  font-size: min(
+    calc(clamp(2rem, 3vw, 2.75rem) * var(--display-escala)),
+    calc(var(--hueco) * 0.29 * var(--letra-escala))
+  );
+}
+
 .cifras--claras {
   margin: 44px 0 0;
   border-color: rgba(255, 255, 255, 0.18);
@@ -1819,20 +2081,13 @@ figcaption {
   color: var(--sobre-panel-suave);
 }
 
-/* Videos grandes, como en la web de Lang Lang. Ninguno pasa del alto de la pantalla (sin el menú),
-   así se ve entero sin tener que mover la página. */
-@media (min-width: 1500px) {
-  /* Recién acá sobra ancho de verdad: con menos, la diferencia con las otras secciones parece un error. */
-  .contenedor--videos {
-    max-width: 1600px;
-  }
-}
-
+/* Videos con las medidas del rediseño (diciembre de 2026): dentro del mismo ancho que el resto, los cortos
+   de hasta 360 px y, si quedan impares, el primero a todo el ancho. Ninguno pasa del alto de la pantalla. */
 .videos-bloque {
-  --alto-video: calc(100svh - var(--cabecera) - 150px);
-  --separacion-cortos: clamp(16px, 3vw, 40px);
+  --alto-video: calc(100svh - var(--cabecera) - 160px);
+  --separacion-cortos: 24px;
   display: grid;
-  gap: clamp(48px, 6vw, 88px);
+  gap: 64px;
 }
 
 /* Los cortos, todos en una fila y centrados */
@@ -1844,22 +2099,26 @@ figcaption {
 }
 
 .videos-cortos .video {
-  width: min(calc(50% - var(--separacion-cortos) / 2), calc(var(--alto-video) * 9 / 16), 460px);
+  width: min(calc(50% - var(--separacion-cortos) / 2), calc(var(--alto-video) * 9 / 16), 360px);
 }
 
 /* Los videos comunes: de a dos por fila */
 .videos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 4vw, 64px) clamp(20px, 2.5vw, 40px);
+  gap: 48px 24px;
 }
 
 .videos > .video {
   min-width: 0;
 }
 
-/* Si quedan impares, el primero va solo y grande. Con «Uno por fila» en la botonera, van todos así. */
-.videos--impar > .video:first-child,
+/* Si quedan impares, el primero va solo, a todo el ancho. Con «Uno por fila» en la botonera, van todos
+   así, sin pasar del alto de la pantalla. */
+.videos--impar > .video:first-child {
+  grid-column: 1 / -1;
+}
+
 [data-videos='uno'] .videos > .video {
   grid-column: 1 / -1;
   justify-self: center;
@@ -1946,6 +2205,57 @@ figcaption {
   border-style: solid;
   border-width: 11px 0 11px 18px;
   border-color: transparent transparent transparent var(--panel);
+}
+
+/* El título adentro del cuadro, abajo, junto al botón (el video del canal en el inicio). */
+.video-rotulo {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.video--rotulo .video-play {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+}
+
+.video--rotulo .video-play::after {
+  left: 21px;
+  top: 15px;
+}
+
+.video-texto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px;
+  background: rgba(14, 13, 12, 0.84);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.video-texto small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+@media (max-width: 639px) {
+  .video-texto small {
+    display: none;
+  }
 }
 
 .video-marco iframe {
@@ -2194,6 +2504,12 @@ figcaption {
 .pie-lista {
   display: grid;
   gap: 10px;
+}
+
+/* Las ocho secciones en dos columnas, como en el pie del rediseño. */
+.pie-lista--doble {
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 48px;
 }
 
 .pie-lista a,

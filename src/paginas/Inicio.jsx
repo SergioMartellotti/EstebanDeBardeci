@@ -3,7 +3,7 @@ import Portada from '../componentes/Portada';
 import Premio from '../componentes/Premio';
 import { Titulo } from '../componentes/Encabezado';
 import { Concierto } from '../componentes/Programa';
-import { Videos } from '../componentes/Video';
+import Video from '../componentes/Video';
 import { actualidad, biografia, conciertos, fotos, glosa, videos } from '../data';
 import { useEleccion } from '../opciones';
 import FranjaTeclado from '../piano/FranjaTeclado';
@@ -89,21 +89,28 @@ export default function Inicio({ portada }) {
         <figcaption>Teatro Oficial Juan de Vera, desde el atril del piano.</figcaption>
       </figure>
 
+      {/* El canal, como en el rediseño: el texto y los botones de un lado; del otro, un video con el título
+          adentro del cuadro y las cifras debajo, de a dos. */}
       <section className="seccion" aria-labelledby="glosa-titulo">
-        <div className="contenedor contenedor--videos">
-          <div className="glosa-cabeza">
+        <div className="contenedor glosa">
+          <div className="glosa-columna">
             <Titulo etiqueta="En YouTube" id="glosa-titulo">
               GLOSA PIANO
             </Titulo>
             <p className="glosa-texto">{glosa.texto}</p>
+            <div className="glosa-botones">
+              <a className="boton" href={glosa.suscribirse} target="_blank" rel="noreferrer">
+                Suscribirse al canal
+              </a>
+              <a className="boton" href={enlace('glosa-piano')}>
+                Ver más videos
+              </a>
+            </div>
           </div>
-          <Cifras lista={glosa.cifras} />
-          <Videos lista={[videos.piano[2], videos.direccion[0]]} />
-          <p className="centrado">
-            <a className="boton" href={enlace('glosa-piano')}>
-              Ver más videos
-            </a>
-          </p>
+          <div className="glosa-lado">
+            <Video video={videos.piano[2]} rotulo />
+            <Cifras lista={glosa.cifras} className="cifras--dos" />
+          </div>
         </div>
       </section>
 

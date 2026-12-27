@@ -29,6 +29,8 @@ const TEXTOS = [
   '.bio-texto > :not(.titulo)',
   '.bio-breve-texto > :not(.titulo)',
   '.glosa-cabeza > :not(.titulo)',
+  '.glosa-columna > :not(.titulo)',
+  '.glosa-lado > .video',
   '.programa-anio',
   '.programa-vacio',
   '.botones',

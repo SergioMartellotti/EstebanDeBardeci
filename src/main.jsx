@@ -5,6 +5,8 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '@fontsource-variable/hanken-grotesk/wght.css';
+// Schibsted Grotesk, la del rediseño: la de entrada en títulos y textos.
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 // Letras que se pueden elegir desde la botonera. El navegador solo descarga la que se usa.
 // Cuando Esteban elija, se pueden borrar las que no queden.
 import '@fontsource-variable/bodoni-moda/opsz.css';

@@ -1,0 +1,17 @@
+[
+  {
+    "check": "nav-covers",
+    "target": "div.opciones",
+    "reason": "the Opciones button is the botonera, a review tool for Sergio and the client; it is switched off (MOSTRAR_OPCIONES) before the site is published"
+  },
+  {
+    "check": "copy-headings",
+    "target": "h2#agenda-titulo",
+    "reason": "the headings are in Spanish and name their section or a real concert (Últimos conciertos, Serenatas italianas, Lo que hacen las palabras); the check looks for English nouns"
+  },
+  {
+    "check": "container-edges",
+    "target": "div#root \"Ir al",
+    "reason": "div#root is React's mount point; inside it the page is header, main of sections and the closing footer, as the kit lays it out"
+  }
+]

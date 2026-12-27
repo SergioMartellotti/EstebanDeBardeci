@@ -1,0 +1,10 @@
+{
+ "page": null,
+ "dir": "C:\\Users\\Sergio\\Desktop\\webs\\EstebanDeBardeci",
+ "kind": "service",
+ "start": "2026-12-26T13:33:20.349Z",
+ "by": "start.mjs",
+ "url": "http://localhost:5330/",
+ "category": "pianista, director y compositor",
+ "primary": "Escribile"
+}

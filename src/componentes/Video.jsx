@@ -3,9 +3,10 @@ import { useEleccion } from '../opciones';
 import VideosTeclado from '../piano/VideosTeclado';
 
 // Un video de YouTube que carga el reproductor recién cuando se lo toca (la página queda liviana).
-export default function Video({ video }) {
+// Con `rotulo` (el del canal en el inicio, como en el rediseño) el título va dentro del cuadro, junto al botón.
+export default function Video({ video, rotulo = false }) {
   const [activo, setActivo] = useState(false);
-  const clase = `video${video.vertical ? ' video--vertical' : ''}`;
+  const clase = `video${video.vertical ? ' video--vertical' : ''}${rotulo ? ' video--rotulo' : ''}`;
 
   return (
     <figure className={clase}>
@@ -25,15 +26,32 @@ export default function Video({ video }) {
               loading="lazy"
               style={video.posicion ? { objectPosition: video.posicion } : undefined}
             />
-            <span className="video-play" aria-hidden="true" />
-            <span className="visualmente-oculto">Reproducir: {video.titulo}</span>
+            {rotulo ? (
+              <span className="video-rotulo">
+                <span className="video-play" aria-hidden="true" />
+                <span className="video-texto">
+                  <span>
+                    <span className="visualmente-oculto">Reproducir: </span>
+                    {video.titulo}
+                  </span>
+                  {video.detalle && <small>{video.detalle}</small>}
+                </span>
+              </span>
+            ) : (
+              <>
+                <span className="video-play" aria-hidden="true" />
+                <span className="visualmente-oculto">Reproducir: {video.titulo}</span>
+              </>
+            )}
           </button>
         )}
       </div>
-      <figcaption>
-        <span className="video-titulo">{video.titulo}</span>
-        {video.detalle && <span className="video-detalle">{video.detalle}</span>}
-      </figcaption>
+      {!rotulo && (
+        <figcaption>
+          <span className="video-titulo">{video.titulo}</span>
+          {video.detalle && <span className="video-detalle">{video.detalle}</span>}
+        </figcaption>
+      )}
     </figure>
   );
 }

@@ -11,14 +11,14 @@ export const MOSTRAR_OPCIONES = true;
 export const inicial = {
   paleta: 'esteros',
   fondo: 'blanco',
-  titulos: 'playfair',
+  titulos: 'schibsted',
   tamano: 'medianos',
-  texto: 'jost',
+  texto: 'schibsted',
   portada: 'retrato',
   menu: 'centrado',
   barra: 'color',
   encabezado: 'color',
-  agenda: 'lista',
+  agenda: 'detalle',
   videos: 'dos',
   fotos: 'color',
   bordes: 'rectos',
@@ -94,6 +94,7 @@ export const grupos = [
     nombre: 'Letra de los títulos',
     tipo: 'letras',
     opciones: [
+      { id: 'schibsted', nombre: 'Schibsted', nota: 'Schibsted Grotesk: la del rediseño, sin serifa, firme y clara', fuente: "'Schibsted Grotesk Variable'" },
       { id: 'cartel', nombre: 'Instrument', nota: 'Instrument Serif: angosta, de afiche', fuente: "'Instrument Serif'" },
       { id: 'clasica', nombre: 'Cormorant', nota: 'Cormorant Garamond: clásica, de libro', fuente: "'Cormorant Garamond Variable'", peso: 500 },
       { id: 'bodoni', nombre: 'Bodoni', nota: 'Bodoni Moda: la de las partituras y los sellos discográficos', fuente: "'Bodoni Moda Variable'" },
@@ -123,6 +124,7 @@ export const grupos = [
     tipo: 'letras',
     ver: 'biografia',
     opciones: [
+      { id: 'schibsted', nombre: 'Schibsted', nota: 'Schibsted Grotesk: la del rediseño, la misma de los títulos', fuente: "'Schibsted Grotesk Variable'" },
       { id: 'hanken', nombre: 'Hanken', nota: 'Hanken Grotesk: moderna y clara', fuente: "'Hanken Grotesk Variable'" },
       { id: 'jost', nombre: 'Jost', nota: 'Jost: geométrica, de los años veinte', fuente: "'Jost Variable'" },
       { id: 'nunito', nombre: 'Nunito Sans', nota: 'Nunito Sans: redondeada y amable', fuente: "'Nunito Sans Variable'" },
@@ -190,6 +192,7 @@ export const grupos = [
     ver: 'agenda',
     donde: '.programa-anio',
     opciones: [
+      { id: 'detalle', nombre: 'Detalle', nota: 'Como en el rediseño: el día y el mes en un renglón, todo el detalle y la nota resaltada' },
       { id: 'lista', nombre: 'Lista', nota: 'Un renglón por fecha: título, elenco y lugar' },
       { id: 'calendario', nombre: 'Calendario', nota: 'El día grande a la izquierda y todo el detalle' },
       { id: 'tarjetas', nombre: 'Tarjetas', nota: 'Dos tarjetas por fila' },
@@ -382,7 +385,7 @@ export const grupos = [
 // Combinaciones armadas para empezar a probar. Lo que no nombran queda como en `inicial`;
 // lo que está marcado como `fijo` (piano, sonido, animaciones) no lo cambian.
 export const estilos = [
-  { id: 'inicial', nombre: 'El de entrada', nota: 'Verde Esteros y Playfair', valores: {} },
+  { id: 'inicial', nombre: 'El de entrada', nota: 'Verde Esteros y Schibsted', valores: {} },
   {
     id: 'gala',
     nombre: 'Gala',
@@ -438,7 +441,7 @@ export const useEleccion = () => useContext(OpcionesContexto);
 
 // Al cambiar `inicial`, cambiar también el número: así lo que cada uno guardó antes se descarta
 // y todos vuelven a entrar con el diseño nuevo. (Sumar un grupo no hace falta: entra con su valor inicial.)
-const CLAVE = 'edb-opciones-2';
+const CLAVE = 'edb-opciones-3';
 
 // Solo acepta valores que existan: si una opción guardada se quitó, vuelve a la inicial.
 function validas(o) {
@@ -462,7 +465,8 @@ function leerDelEnlace() {
 
 function leerGuardadas() {
   try {
-    localStorage.removeItem('edb-opciones'); // la elección guardada con el diseño de entrada anterior
+    // Las elecciones guardadas con los diseños de entrada anteriores.
+    ['edb-opciones', 'edb-opciones-2'].forEach((vieja) => localStorage.removeItem(vieja));
     return validas(JSON.parse(localStorage.getItem(CLAVE) || '{}'));
   } catch {
     return { ...inicial };

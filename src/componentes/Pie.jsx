@@ -20,7 +20,7 @@ export default function Pie() {
           <p className="pie-lugar">{artista.lugar}</p>
         </div>
         <nav aria-label="Secciones (pie)">
-          <ul className="pie-lista">
+          <ul className="pie-lista pie-lista--doble">
             {secciones.map((s) => (
               <li key={s.id}>
                 <a href={enlace(s.id)}>{s.nombre}</a>
